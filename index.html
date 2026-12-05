@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr" style="background:#140e0b">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bakeology — Artisan bakery, brunch & viennoiserie</title>
+    <meta
+      name="description"
+      content="Bakeology brings the generosity of Turkish baking together with the precision of French viennoiserie. Baked fresh every day, with patience."
+    />
+    <meta name="theme-color" content="#140E0B" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" hreflang="en" href="https://www.example.com/?lang=en" />
+    <link rel="alternate" hreflang="ar" href="https://www.example.com/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://www.example.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakeology" />
+    <meta property="og:title" content="Bakeology — Artisan bakery, brunch & viennoiserie" />
+    <meta
+      property="og:description"
+      content="Bakeology brings the generosity of Turkish baking together with the precision of French viennoiserie. Baked fresh every day, with patience."
+    />
+    <meta property="og:image" content="https://www.example.com/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_SA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bakeology — Artisan bakery, brunch & viennoiserie" />
+    <meta name="twitter:image" content="https://www.example.com/images/og-image.jpg" />
+  </head>
+  <body style="margin:0;background:#140e0b">
+    <!--
+      Boot screen: painted with the HTML, before any JavaScript, so the first paint is immediate. It mirrors the
+      React preloader's opening state exactly (the seal starts invisible there too), which removes it on mount.
+    -->
+    <div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#140e0b;pointer-events:none">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:40px">
+        <!-- seal slot: 160px, 192px from 640px wide (a clamp() step instead of a media query) -->
+        <div style="width:clamp(160px,(100vw - 639.9px)*1000,192px);aspect-ratio:1"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <span style="font-family:&quot;JetBrains Mono&quot;,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:300;line-height:1.6;text-transform:uppercase;font-size:13px;letter-spacing:.3em;color:#e8cf9b;font-variant-numeric:tabular-nums">000</span>
+          <span style="display:block;width:112px;height:1px;background:#4a3228"></span>
+          <span id="boot-l" style="font-family:&quot;JetBrains Mono&quot;,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:300;line-height:1.6;text-transform:uppercase;font-size:10px;letter-spacing:.15em;color:#8c7b6e">Preheating the oven</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      // same language choice as the app (?lang=, a previous visit, then the browser), so the label never switches
+      try {
+        var tries = [new URLSearchParams(location.search).get('lang'), localStorage.getItem('i18nextLng')].concat(
+          navigator.languages || [navigator.language],
+        )
+        var lng = 'en'
+        for (var i = 0; i < tries.length; i++) {
+          var c = (tries[i] || '').slice(0, 2)
+          if (c === 'en' || c === 'ar') {
+            lng = c
+            break
+          }
+        }
+        if (lng === 'ar') {
+          var el = document.getElementById('boot-l')
+          el.textContent = 'نسخّن الفرن'
+          document.documentElement.dir = 'rtl'
+          el.style.cssText += ';font-size:12.5px;font-weight:400;letter-spacing:0'
+        }
+      } catch (e) {}
+    </script>
+    <div id="root"></div>
+    <noscript>
+      <div style="color:#F5EFE6;font-family:Georgia,serif;padding:10vh 8vw">
+        <h1 style="font-weight:300">Bakeology</h1>
+        <p>Artisan bakery, brunch &amp; viennoiserie — where Turkish tradition meets the art of the croissant.</p>
+        <p lang="ar" dir="rtl">مخبز حرفي وبرانش وفيينواسري — حيث يلتقي التراث التركي بفنّ الكرواسان.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

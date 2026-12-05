@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://www.example.com with the production domain. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.example.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.example.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.example.com/?lang=ar"/>
+    <priority>1.0</priority>
+  </url>
+  <url><loc>https://www.example.com/collection</loc><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/atelier</loc><priority>0.7</priority></url>
+  <url><loc>https://www.example.com/order</loc><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/contact</loc><priority>0.7</priority></url>
+</urlset>

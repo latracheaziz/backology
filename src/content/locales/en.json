@@ -1,0 +1,516 @@
+{
+  "meta": {
+    "title": "Bakeology — Artisan bakery, brunch & viennoiserie",
+    "description": "Bakeology brings the generosity of Turkish baking together with the precision of French viennoiserie. Baked fresh every day, with patience.",
+    "collection": "Collections — Bakeology",
+    "atelier": "The Atelier — Bakeology",
+    "order": "Order — Bakeology",
+    "contact": "Contact — Bakeology",
+    "notFound": "Page not found — Bakeology"
+  },
+  "nav": {
+    "home": "Home",
+    "collection": "Collection",
+    "atelier": "Atelier",
+    "contact": "Contact",
+    "order": "Order",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "primary": "Main navigation"
+  },
+  "common": {
+    "scroll": "Scroll",
+    "tbc": "To be confirmed",
+    "soon": "Soon",
+    "langName": "English"
+  },
+  "preloader": {
+    "label": "Preheating the oven",
+    "ready": "Ready"
+  },
+  "hero": {
+    "eyebrow": "Artisan bakery · Brunch · Viennoiserie",
+    "title": ["The science", "of sweet."],
+    "sub": "Where Turkish tradition meets the art of the croissant.",
+    "specimen": "SPECIMEN Nº 001 — ATELIER ENTREMET",
+    "data": ["Ø 180 MM", "6 LAYERS", "4 °C"],
+    "scroll": "Scroll to dissect"
+  },
+  "anatomy": {
+    "kicker": "Anatomy of a dessert",
+    "title": "Where every layer has a reason.",
+    "intro": "An entremet is architecture. Here is ours, layer by layer.",
+    "layer": "Layer",
+    "gap": "Gap",
+    "texture": "Texture",
+    "why": "Why",
+    "layers": {
+      "decor": {
+        "name": "Gold leaf & macaron",
+        "label": "24K GOLD LEAF & MACARON",
+        "texture": "A crack, then a melt.",
+        "why": "The first look. Edible gold leaf and a hand-placed pistachio macaron hint at what waits underneath."
+      },
+      "glaze": {
+        "name": "Copper mirror glaze",
+        "label": "COPPER MIRROR GLAZE",
+        "texture": "Smooth, glossy, barely sweet.",
+        "why": "Poured at exactly 35 °C: any warmer it slides off, any cooler it sets. It keeps the mousse cool and perfectly smooth."
+      },
+      "mousse": {
+        "name": "Vanilla & cardamom mousse",
+        "label": "VANILLA & CARDAMOM MOUSSE",
+        "texture": "Airy, almost whipped cream.",
+        "why": "Madagascar vanilla rounds it, cardamom wakes it up. Whipped at 4 °C to keep every bubble."
+      },
+      "sponge": {
+        "name": "Almond sponge",
+        "label": "ALMOND SPONGE",
+        "texture": "Soft and gently moist.",
+        "why": "It carries the structure and drinks just enough syrup to stay tender to the last bite."
+      },
+      "cremeux": {
+        "name": "Antep pistachio crémeux",
+        "label": "ANTEP PISTACHIO CRÉMEUX",
+        "texture": "Dense, silky, intense.",
+        "why": "The heart of the dessert. Antep pistachios, roasted in-house, give the recipe its Turkish accent."
+      },
+      "base": {
+        "name": "Kadayıf crunch",
+        "label": "KADAYIF CRUNCH",
+        "texture": "Crisp, buttery, golden.",
+        "why": "Kadayıf threads roasted in brown butter replace the usual shortbread: a nod to künefe, and the contrast that makes it all work."
+      }
+    }
+  },
+  "manifesto": {
+    "kicker": "Manifesto",
+    "text": "Bakeology is built on one belief: baking is a *science* worth studying and an *art* worth sharing. Every dough is made with care, rested properly, and baked fresh in our kitchen. Turkish baking gives us its *generosity*, French viennoiserie its *precision*. And bread, as Turkish bakers have always known, is how people say *welcome*.",
+    "signature": "The Bakeology atelier"
+  },
+  "collection": {
+    "kicker": "The signature collection",
+    "title": "Eight specimens, baked every day.",
+    "intro": "From the viennoiserie counter to the Turkish oven, the pieces that tell our story.",
+    "hint": "Keep scrolling",
+    "cta": "See all collections",
+    "price": "Price",
+    "items": {
+      "croissant": {
+        "name": "Butter croissant",
+        "category": "Viennoiserie",
+        "notes": "Churned butter, twenty-seven layers, an open, golden crumb.",
+        "spec": "27 LAYERS / 210 °C"
+      },
+      "painChocolat": {
+        "name": "Pain au chocolat",
+        "category": "Viennoiserie",
+        "notes": "Two batons of 64% dark chocolate in crisp, flaky pastry.",
+        "spec": "64% CACAO / 200 °C"
+      },
+      "amande": {
+        "name": "Almond croissant",
+        "category": "Viennoiserie",
+        "notes": "House frangipane, toasted flaked almonds, a light syrup.",
+        "spec": "TWICE BAKED / 180 °C"
+      },
+      "simit": {
+        "name": "Sesame simit",
+        "category": "Turkish classic",
+        "notes": "A ring dipped in grape molasses and rolled in toasted sesame.",
+        "spec": "Ø 140 MM / 230 °C"
+      },
+      "borek": {
+        "name": "Feta & spinach börek",
+        "category": "Savory oven",
+        "notes": "Buttered yufka sheets, feta, fresh spinach and dill.",
+        "spec": "12 SHEETS / 190 °C"
+      },
+      "baklava": {
+        "name": "Pistachio baklava",
+        "category": "Sweet baking",
+        "notes": "Forty sheets of filo, Antep pistachios, lemon syrup.",
+        "spec": "40 SHEETS / 170 °C"
+      },
+      "kunefe": {
+        "name": "Künefe",
+        "category": "Sweet baking",
+        "notes": "Crisp kadayıf, melting cheese, served piping hot.",
+        "spec": "SERVED AT 70 °C"
+      },
+      "entremet": {
+        "name": "Atelier entremet",
+        "category": "Signature creation",
+        "notes": "Pistachio, vanilla-cardamom, kadayıf, copper mirror glaze.",
+        "spec": "6 LAYERS / Ø 180 MM"
+      }
+    },
+    "counter": "Piece"
+  },
+  "lab": {
+    "kicker": "The laboratory",
+    "title": "Four gestures, one method.",
+    "steps": {
+      "select": {
+        "title": "Select",
+        "body": "Wheat flour, churned butter, Antep pistachios, Madagascar vanilla: everything starts with what we choose.",
+        "measures": ["T45 FLOUR — 500.0 G", "82% BUTTERFAT — 250 G", "VANILLA — 2 PODS"]
+      },
+      "measure": {
+        "title": "Measure",
+        "body": "To the gram and to the degree. Hydration, dough temperature, proofing time: nothing is left to chance.",
+        "measures": ["HYDRATION — 62%", "DOUGH — 24 °C", "SCALE — ± 0.1 G"]
+      },
+      "craft": {
+        "title": "Craft",
+        "body": "Slow fermentation and patient lamination. Three single folds, twenty-seven layers, one cold night.",
+        "measures": ["FERMENTATION — 14 H AT 4 °C", "LAMINATION — 3 FOLDS", "LAYERS — 27"]
+      },
+      "finish": {
+        "title": "Finish",
+        "body": "The bake, the glaze, the gold leaf. The last gesture is the one you see.",
+        "measures": ["BAKE — 180 °C, 18 MIN", "GLAZE — 35 °C", "GOLD — 24 K"]
+      }
+    },
+    "figs": {
+      "select": "Specimens",
+      "measure": "Crumb, cross-section",
+      "craft": "Lamination, cross-section",
+      "finish": "Bake"
+    },
+    "dial": {
+      "select": {
+        "label": "Ingredient",
+        "options": ["Flour", "Butter", "Vanilla"]
+      },
+      "measure": {
+        "label": "Dough hydration",
+        "value": "{{value}}%"
+      },
+      "craft": {
+        "label": "Butter layers"
+      },
+      "finish": {
+        "label": "Baked at 180 °C",
+        "value": "{{value}} min"
+      }
+    },
+    "lens": {
+      "select": "Under the lens: {{name}}",
+      "measure": "Crumb at {{value}}% hydration: the wetter the dough, the more open the crumb",
+      "craft": "Lamination cross-section: {{value}} butter layers",
+      "finish": "Croissant after {{value}} minutes in the oven"
+    },
+    "hint": "Turn the dial",
+    "house": "House setting"
+  },
+  "glaze": {
+    "label": "MIRROR GLAZE — 35 °C",
+    "line": "Poured at 35 °C. Not a degree more."
+  },
+  "atelier": {
+    "kicker": "Our story",
+    "title": "It began at a family table.",
+    "story": [
+      "It began long before it had a name. A warm tray came out of the oven, the smell of butter and sesame filled the room, and everyone gathered around.",
+      "Some recipes are never written down. They live in our hands, in the rhythm of the dough, and in the flavors we grew up with. Turkish bakers have always known that bread is more than food. It is how people say welcome.",
+      "Bakeology was born from that tradition. Today, it is a modern bakery and brunch house that brings the generosity of Turkish baking together with the precision of French viennoiserie. We bake fresh every day, with patience and respect for the craft, so that every morning feels worth showing up for."
+    ],
+    "quote": "Some recipes are never written down. They live in our hands.",
+    "quoteBy": "The Bakeology atelier",
+    "visionTitle": "Our vision",
+    "vision": "To become a leading bakery and brunch destination in the Middle East, known for fresh daily baking, refined craftsmanship, and a welcoming table for every hour of the day.",
+    "missionTitle": "Our mission",
+    "mission": "To bake exceptional breads, pastries, and brunch dishes with quality ingredients, honest technique, and warm hospitality, turning everyday moments into small celebrations.",
+    "alts": {
+      "atelier-01": "Hands kneading a ball of dough on a floured worktop",
+      "atelier-02": "A barista pours a latte while a baker arranges croissants in front of the copper oven",
+      "atelier-03": "The hammered copper oven, lanterns and bread counter",
+      "atelier-04": "Bakeology's stone façade and terrace at sunset"
+    },
+    "cta": "Read our story"
+  },
+  "tower": {
+    "kicker": "The macaron tower",
+    "title": "Eight flavors, one architecture.",
+    "hint": "Drag to rotate · click a macaron",
+    "hintTouch": "Tap a macaron",
+    "close": "Close",
+    "flavor": "Flavor",
+    "flavors": {
+      "pistache": {
+        "name": "Antep pistachio",
+        "notes": "Roasted pistachio ganache, a touch of fleur de sel.",
+        "spec": "GANACHE 8 G / SERVE AT 18 °C"
+      },
+      "framboise": {
+        "name": "Raspberry & rose",
+        "notes": "Raspberry confit heart, rosewater ganache.",
+        "spec": "CONFIT 3 G / SERVE AT 16 °C"
+      },
+      "caramel": {
+        "name": "Salted butter caramel",
+        "notes": "Caramel cooked to 180 °C, salted churned butter.",
+        "spec": "CARAMEL 180 °C / SERVE AT 18 °C"
+      },
+      "vanille": {
+        "name": "Madagascar vanilla",
+        "notes": "Whipped ganache, pods infused for twenty-four hours.",
+        "spec": "24 H INFUSION / SERVE AT 16 °C"
+      },
+      "cafe": {
+        "name": "Turkish coffee & cardamom",
+        "notes": "Extra-fine ground coffee, crushed green cardamom.",
+        "spec": "0.1 MM GRIND / SERVE AT 18 °C"
+      },
+      "chocolat": {
+        "name": "70% dark chocolate",
+        "notes": "An intense ganache with a gently woody finish.",
+        "spec": "70% CACAO / SERVE AT 18 °C"
+      },
+      "orange": {
+        "name": "Orange & orange blossom",
+        "notes": "Candied zest, orange blossom ganache.",
+        "spec": "ZEST 2 G / SERVE AT 16 °C"
+      },
+      "sesame": {
+        "name": "Sesame & tahini",
+        "notes": "Tahini ganache, toasted black sesame, a thread of pekmez.",
+        "spec": "30% TAHINI / SERVE AT 18 °C"
+      }
+    },
+    "list": "The flavors"
+  },
+  "testimonials": {
+    "kicker": "Kind words",
+    "kickerPress": "Press & kind words",
+    "press": "In the press",
+    "promises": ["Fresh daily", "Honest ingredients", "Patient craft", "Warm welcome"],
+    "quotes": [
+      {
+        "text": "The morning simit tastes like my summers in Istanbul.",
+        "by": "Guest — weekend brunch"
+      },
+      {
+        "text": "A croissant of rare precision. You can feel all twenty-seven layers.",
+        "by": "Guest — viennoiserie counter"
+      },
+      {
+        "text": "Fifty boxes for the team, every one perfect, every one still warm.",
+        "by": "Corporate order"
+      },
+      {
+        "text": "The künefe arrives piping hot and the cheese stretches. Exactly right.",
+        "by": "Guest — evening"
+      },
+      {
+        "text": "The Brunch Board is made for sharing, but nobody wants to share.",
+        "by": "Guest — family brunch"
+      }
+    ],
+    "sample": "Sample quotes, to be replaced with real reviews"
+  },
+  "order": {
+    "kicker": "Orders & occasions",
+    "title": "Order your creation.",
+    "intro": "A brunch to share, a box to say thank you, an entremet to celebrate. Tell us the occasion and we will bake the rest.",
+    "start": "Start",
+    "formTitle": "Your request",
+    "fields": {
+      "name": "Full name",
+      "phone": "Phone",
+      "date": "Preferred date",
+      "occasion": "Occasion",
+      "dessert": "Creation",
+      "message": "Your message",
+      "messageHint": "Number of guests, allergies, inscription…"
+    },
+    "choose": "Choose…",
+    "occasions": [
+      "Birthday",
+      "Wedding & engagement",
+      "Corporate & gifting",
+      "Ramadan & Eid",
+      "Brunch at home",
+      "Other"
+    ],
+    "extras": ["The Bakeology Box", "The Brunch Board", "Made to order"],
+    "submit": "Send request",
+    "sending": "Sending…",
+    "errors": {
+      "name": "Enter your name.",
+      "phone": "Enter a valid number, including the country code.",
+      "date": "Choose a date from tomorrow onwards.",
+      "occasion": "Choose an occasion.",
+      "dessert": "Choose a creation.",
+      "submit": "The request did not send. Check your connection and try again."
+    },
+    "success": {
+      "title": "Request sent.",
+      "body": "Thank you, {{name}}. We will get back to you within 24 hours to confirm the details.",
+      "again": "Make another request"
+    },
+    "required": "Required field"
+  },
+  "contact": {
+    "title": "Visit us",
+    "opening": "Opening soon",
+    "openingBody": "Address, opening hours and contact details will be announced very soon.",
+    "address": "Address",
+    "hours": "Hours",
+    "phone": "Phone",
+    "email": "Email",
+    "whatsappLabel": "WhatsApp",
+    "whatsapp": "Message us on WhatsApp",
+    "mapTitle": "Map showing Bakeology's location",
+    "mapPending": "Location announced at opening",
+    "days": {
+      "Mo-Su": "Every day",
+      "Su-Th": "Sunday to Thursday",
+      "Fr-Sa": "Friday & Saturday",
+      "Mo-Fr": "Monday to Friday",
+      "Sa-Su": "Weekends"
+    }
+  },
+  "footer": {
+    "tagline": "Bread is how we say welcome.",
+    "explore": "Explore",
+    "follow": "Follow",
+    "language": "Language",
+    "rights": "© {{year}} Bakeology. All rights reserved.",
+    "baked": "Baked fresh every day, with patience.",
+    "top": "Back to top"
+  },
+  "sound": {
+    "on": "Turn ambient sound off",
+    "off": "Turn ambient sound on"
+  },
+  "cursor": {
+    "view": "View",
+    "drag": "Drag",
+    "taste": "Taste",
+    "order": "Order",
+    "follow": "Follow"
+  },
+  "ingredients": {
+    "title": "Honest ingredients",
+    "flour": "Wheat flour",
+    "vanilla": "Madagascar vanilla",
+    "cocoa": "Cocoa beans",
+    "butter": "Churned butter"
+  },
+  "pages": {
+    "collection": {
+      "kicker": "The menu",
+      "title": "Our collections",
+      "intro": "Our menu is arranged around the moments of the day.",
+      "availability": "Available as dine-in, takeaway, and gift boxes. Menu details, prices, and availability are provided separately.",
+      "signature": "Signature pieces",
+      "items": {
+        "morning": {
+          "name": "The morning bake",
+          "body": "Simit, poğaça, açma, and fresh breads, ready when the doors open."
+        },
+        "viennoiserie": {
+          "name": "The viennoiserie counter",
+          "body": "Butter croissants and laminated pastries with crisp layers and a soft, golden crumb."
+        },
+        "brunch": {
+          "name": "The brunch table",
+          "body": "Turkish breakfast spreads and brunch plates made for sharing, slow mornings, and long conversations."
+        },
+        "savory": {
+          "name": "The savory oven",
+          "body": "Börek, pide, gözleme, and stuffed breads, served warm from the oven."
+        },
+        "sweet": {
+          "name": "The sweet finish",
+          "body": "Baklava, künefe, cakes, and cookies for coffee breaks and sweet endings."
+        },
+        "seasonal": {
+          "name": "Seasonal & celebration specials",
+          "body": "Limited creations for Ramadan, Eid, Saudi National Day, and the seasons throughout the year."
+        },
+        "drinks": {
+          "name": "Coffee & tea",
+          "body": "Specialty coffee, Turkish coffee, and Turkish tea, served alongside the bakes."
+        }
+      }
+    },
+    "atelier": {
+      "kicker": "The atelier",
+      "title": "Patience is an ingredient.",
+      "promiseTitle": "Our baking promise",
+      "promises": [
+        {
+          "title": "Fresh daily",
+          "body": "Everything is baked in-house, every day."
+        },
+        {
+          "title": "Honest ingredients",
+          "body": "Real butter, quality flour, and ingredients chosen with care."
+        },
+        {
+          "title": "Patient craft",
+          "body": "Slow fermentation and careful lamination, because good dough takes time."
+        },
+        {
+          "title": "Warm welcome",
+          "body": "Every guest is treated like family at the table."
+        }
+      ],
+      "conceptsTitle": "Signature concepts",
+      "concepts": [
+        {
+          "title": "The Brunch Board",
+          "body": "A generous sharing board of Turkish breakfast favorites, fresh breads, spreads, and pastries, made for the whole table."
+        },
+        {
+          "title": "The Croissant Atelier",
+          "body": "A rotating selection of laminated pastries, with new flavors introduced each season."
+        },
+        {
+          "title": "The Bakeology Box",
+          "body": "A curated box of savory and sweet bakes, built for gifting, offices, and gatherings."
+        }
+      ],
+      "nextTitle": "The next chapter",
+      "next": "Bakeology looks ahead to growing its presence across Saudi Arabia, expanding its brunch and catering services, and building partnerships with hotels, offices, and lifestyle brands, while continuing to refine its craft and consider more sustainable practices."
+    },
+    "order": {
+      "kicker": "Occasions",
+      "title": "Brunch, gatherings & catering",
+      "intro": "From a quiet weekend brunch to a family gathering or an office meeting, Bakeology brings the table to you. Our team prepares brunch platters, pastry boxes, and bakery spreads that suit the size and style of each occasion, with the same fresh-baked care in every order.",
+      "giftingTitle": "Personal & corporate gifting",
+      "gifting": "A warm box of pastries is one of the simplest ways to say thank you. Choose from our ready gift boxes, or work with our team to create a box for a person, an occasion, or a brand. Whether one box or one hundred, each is baked fresh and packed with the same attention."
+    },
+    "contact": {
+      "kicker": "Contact",
+      "title": "Write to us, follow the bake.",
+      "intro": "A question, an order, a collaboration: we read every message. And to see what comes out of the oven each morning, open the box below.",
+      "box": {
+        "kicker": "Our networks",
+        "title": "One box, eight ways to follow us.",
+        "hint": "Hover a bonbon, click to follow us.",
+        "hintTouch": "Tap a bonbon to see it.",
+        "list": "Bakeology on social media",
+        "soon": "Soon",
+        "soonLong": "This account opens soon.",
+        "follow": "Follow on {{name}}",
+        "close": "Close"
+      },
+      "visit": {
+        "kicker": "Let's bake something memorable",
+        "title": "An order, a question, an idea?",
+        "body": "Visit us for brunch, order a box for your next gathering, or share your idea with the Bakeology team.",
+        "cta": "Place an order"
+      }
+    },
+    "notFound": {
+      "title": "This page never came out of the oven.",
+      "body": "The link may be wrong. Head back home to keep exploring.",
+      "cta": "Back to home"
+    }
+  }
+}

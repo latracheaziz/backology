@@ -1,0 +1,2 @@
+# Netlify / Cloudflare Pages: single-page app, every route is served by index.html (React Router shows the 404).
+/*  /index.html  200
