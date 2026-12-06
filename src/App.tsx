@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { LazyMotion, MotionConfig } from 'framer-motion'
 import { ScrollTrigger } from '@/lib/gsap'
 import { startScroll, stopScroll, scrollToTarget, scrollMemory } from '@/lib/scroll'
@@ -8,8 +8,9 @@ import { isDebug, prefersReducedMotion } from '@/lib/device'
 import { loadMotionFeatures } from '@/lib/motion'
 import { useMouse } from '@/hooks/useMouse'
 import { useLang } from '@/hooks/useLang'
-import { criticalFonts, criticalFontsAr } from '@/styles/fonts'
+import { arabicSample, criticalFonts, criticalFontsAr } from '@/styles/fonts'
 import { site } from '@/content/site'
+import en from '@/content/locales/en.json'
 import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import { Preloader } from '@/components/Preloader'
@@ -20,7 +21,7 @@ import Home from '@/pages/Home'
 
 const CollectionPage = lazy(() => import('@/pages/CollectionPage'))
 const AtelierPage = lazy(() => import('@/pages/AtelierPage'))
-const OrderPage = lazy(() => import('@/pages/OrderPage'))
+const ComposerPage = lazy(() => import('@/pages/ComposerPage'))
 const ContactPage = lazy(() => import('@/pages/ContactPage'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const DebugPanel = import.meta.env.DEV ? lazy(() => import('@/dev/DebugPanel')) : null
@@ -36,9 +37,17 @@ function useJsonLd() {
       url: site.url,
       image: `${site.url}/images/og-image.jpg`,
       logo: `${site.url}/logo/bakeology-seal-gold.svg`,
-      description: 'Artisan bakery, brunch house and viennoiserie: Turkish baking meets French precision.',
-      servesCuisine: ['Turkish', 'French', 'Bakery', 'Brunch'],
+      description: en.meta.description,
+      servesCuisine: ['Croissants', 'Viennoiserie', 'French bakery'],
       currenciesAccepted: site.currency.code,
+      // the menu is the collection page; prices stay out of the markup until the real ones are set
+      hasMenu: `${site.url}/collection`,
+      // ordering happens on the composer page (pickup, made to order)
+      potentialAction: {
+        '@type': 'OrderAction',
+        target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/composer`, inLanguage: site.languages },
+        deliveryMethod: 'http://purl.org/goodrelations/v1#DeliveryModePickUp',
+      },
     }
     if (c.phone) data.telephone = c.phone
     if (c.email) data.email = c.email
@@ -47,6 +56,7 @@ function useJsonLd() {
         '@type': 'PostalAddress',
         streetAddress: c.address,
         addressLocality: c.city ?? undefined,
+        addressCountry: 'SA',
       }
     if (c.map.lat !== null && c.map.lng !== null)
       data.geo = { '@type': 'GeoCoordinates', latitude: c.map.lat, longitude: c.map.lng }
@@ -76,8 +86,9 @@ export default function App() {
   // Preloader task: fonts for the first screen.
   useEffect(() => {
     loader.add('fonts')
-    const fonts = lang === 'ar' ? [...criticalFonts, ...criticalFontsAr] : criticalFonts
-    void Promise.all(fonts.map((f) => document.fonts.load(f)))
+    const fonts = criticalFonts.map((f) => document.fonts.load(f))
+    if (lang === 'ar') fonts.push(...criticalFontsAr.map((f) => document.fonts.load(f, arabicSample)))
+    void Promise.all(fonts)
       .catch(() => undefined)
       .finally(() => {
         loader.done('fonts')
@@ -126,7 +137,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/collection" element={<CollectionPage />} />
             <Route path="/atelier" element={<AtelierPage />} />
-            <Route path="/order" element={<OrderPage />} />
+            <Route path="/composer" element={<ComposerPage />} />
+            <Route path="/order" element={<Navigate to="/composer" replace />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

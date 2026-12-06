@@ -35,10 +35,8 @@ export const ui = createStore({
   cursorHover: false,
   menuOpen: false,
   sound: false,
-  /** Macaron pinned by a click / tap (its tasting card stays open). */
-  selectedMacaron: null as string | null,
-  /** Macaron under the pointer, in the tower or the flavor list (previews its tasting card). */
-  hoveredMacaron: null as string | null,
+  /** Viennoiserie counter: the piece in front (index into `counter`). */
+  counterPiece: 0,
   /** Contact page: bonbon (social network) under the pointer or focused in the list, and one picked by a tap. */
   hoveredSocial: null as string | null,
   selectedSocial: null as string | null,
@@ -51,15 +49,15 @@ export const ui = createStore({
 export const stage = {
   hero: 0,
   anatomy: 0,
-  glaze: 0,
-  tower: 0,
+  /** Viennoiserie counter section. */
+  counter: 0,
   collection: 0,
   /** Contact page: the bonbon box opening. */
   contact: 0,
   /** Lenis velocity (px/frame-ish), signed. */
   velocity: 0,
   /** Screen-space anchors of the anatomy layers (px, relative to the sticky viewport). */
-  anchors: Array.from({ length: 6 }, () => ({ x: 0, y: 0, vis: 0 })),
+  anchors: Array.from({ length: 5 }, () => ({ x: 0, y: 0, vis: 0 })),
   /** Explosion gap readout in "mm". */
   gapMm: 0,
 }

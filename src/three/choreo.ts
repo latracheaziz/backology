@@ -2,35 +2,35 @@ import { smoothstep } from './math'
 
 /**
  * Anatomy choreography, shared by the 3D scene and the DOM labels so both stay in lockstep.
- * Layers lift from the top: décor → glaze → mousse → sponge → crémeux; the base label closes the sequence.
- * Index convention here: `b` = bottom index (0 base … 5 décor); label index `i` = 5 - b (top → bottom).
+ * The top half of the croissant comes apart from the outside in: crust, then the laminated sheet, then the
+ * butter, which uncovers the honeycomb crumb of the bottom half; the dough label closes the sequence.
+ *
+ * Lifting parts, top first. Each one carries the parts above it, so the stack opens like a book.
  */
-export const LAYER_GAP = 0.44
-const START = [0, 0.62, 0.48, 0.34, 0.2, 0.06] // by bottom index (base has no lift)
-const DUR = 0.14
-const BASE_LABEL = [0.76, 0.86]
+export const LIFTING = ['crust', 'lamination', 'butter'] as const
+/** Lift of each sheet above the one below it (local croissant units). */
+export const LAYER_GAP = 0.46
+const START = { crust: 0.06, lamination: 0.24, butter: 0.42 }
+const DUR = 0.16
+/** Labels, top → bottom: the three sheets, then the crumb and the dough of the bottom half. */
+const LABEL_START = [START.crust, START.lamination, START.butter, 0.58, 0.74]
+export const LABEL_COUNT = LABEL_START.length
 
 export function anatomyState(a: number) {
-  const lift = [0, 0, 0, 0, 0, 0]
-  for (let b = 1; b <= 5; b++) lift[b] = smoothstep(START[b], START[b] + DUR, a)
-  const offset = [0, 0, 0, 0, 0, 0]
-  let acc = 0
-  for (let b = 1; b <= 5; b++) {
-    acc += lift[b] * LAYER_GAP
-    offset[b] = acc
+  const lift = {
+    crust: smoothstep(START.crust, START.crust + DUR, a),
+    lamination: smoothstep(START.lamination, START.lamination + DUR, a),
+    butter: smoothstep(START.butter, START.butter + DUR, a),
   }
-  // label visibility, top → bottom
-  const vis = [0, 0, 0, 0, 0, 0]
-  for (let i = 0; i < 6; i++) {
-    const b = 5 - i
-    vis[i] =
-      b === 0 ? smoothstep(BASE_LABEL[0], BASE_LABEL[1], a) : smoothstep(START[b] + 0.04, START[b] + DUR, a)
-  }
+  // bottom-up: a sheet rises by its own lift plus everything below it
+  const offset = { butter: 0, lamination: 0, crust: 0 }
+  offset.butter = lift.butter * LAYER_GAP
+  offset.lamination = offset.butter + lift.lamination * LAYER_GAP
+  offset.crust = offset.lamination + lift.crust * LAYER_GAP
+  const vis = LABEL_START.map((s) => smoothstep(s + 0.04, s + DUR, a))
   let active = -1
-  for (let i = 0; i < 6; i++) {
-    const b = 5 - i
-    const s = b === 0 ? BASE_LABEL[0] : START[b]
+  LABEL_START.forEach((s, i) => {
     if (a >= s) active = i
-  }
-  return { offset, total: acc, vis, active }
+  })
+  return { offset, total: offset.crust, vis, active }
 }

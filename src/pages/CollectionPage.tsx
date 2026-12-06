@@ -107,8 +107,8 @@ export default function CollectionPage() {
         </ul>
         <div className="mt-[12vh]">
           <Magnetic>
-            <TLink to="/order" className="btn-gold px-10 py-5" data-cursor="order">
-              <span data-magnetic-text>{t('order.title')}</span>
+            <TLink to="/composer" className="btn-gold px-10 py-5" data-cursor="order">
+              <span data-magnetic-text>{t('compose.cta')}</span>
             </TLink>
           </Magnetic>
         </div>

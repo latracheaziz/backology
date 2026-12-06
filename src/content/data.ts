@@ -3,27 +3,30 @@
  * All human-readable text lives in ./locales/{en,ar}.json under the same ids.
  */
 
-/** Anatomy layers, top → bottom (the order they lift off). */
+/**
+ * Anatomy of the croissant, top → bottom (the order the labels appear): the three sheets of the top half that
+ * lift apart, then the crumb and the dough of the bottom half. 3D anchors for each live in StageScene.
+ */
 export const layers = [
-  { id: 'decor', spec: 'Ø 32 MM / 18 °C' },
-  { id: 'glaze', spec: '1.5 MM / 35 °C' },
-  { id: 'mousse', spec: '30 MM / 4 °C' },
-  { id: 'sponge', spec: '10 MM / 180 °C' },
-  { id: 'cremeux', spec: '12 MM / 4 °C' },
-  { id: 'base', spec: '8 MM / 165 °C' },
+  { id: 'crust', spec: '180 °C / 18 MIN' },
+  { id: 'lamination', spec: '3 FOLDS / 27 LAYERS' },
+  { id: 'butter', spec: '82% FAT / 4 °C' },
+  { id: 'crumb', spec: '62% HYDRATION' },
+  { id: 'dough', spec: '14 H / 4 °C' },
 ] as const
 export type LayerId = (typeof layers)[number]['id']
 
-/** Signature collection. Prices are placeholders — currency is set in site.ts. */
+/**
+ * Signature collection: the bakery's croissants, from its own photographs (upscaled, cut out and set on the
+ * site's plinth). Prices are placeholders — currency is set in site.ts.
+ */
 export const collection = [
   { id: 'croissant', slot: 'collection-01', price: 7.5, tint: '#D9A85B' },
   { id: 'painChocolat', slot: 'collection-02', price: 8.5, tint: '#7A4430' },
   { id: 'amande', slot: 'collection-03', price: 9.5, tint: '#C9A46A' },
-  { id: 'simit', slot: 'collection-04', price: 4.5, tint: '#A8692F' },
-  { id: 'borek', slot: 'collection-05', price: 14, tint: '#7F8F5A' },
-  { id: 'baklava', slot: 'collection-06', price: 18, tint: '#9DAA7E' },
-  { id: 'kunefe', slot: 'collection-07', price: 22, tint: '#C0602E' },
-  { id: 'entremet', slot: 'collection-08', price: 120, tint: '#C77B43' },
+  { id: 'mini', slot: 'collection-04', price: 12, tint: '#B8743A' },
+  { id: 'pistache', slot: 'collection-05', price: 14, tint: '#9DAA7E' },
+  { id: 'chocolat', slot: 'collection-06', price: 12, tint: '#5A3424' },
 ] as const
 export type CollectionId = (typeof collection)[number]['id']
 
@@ -45,27 +48,21 @@ export type LabStep = (typeof labSteps)[number]
 export const labIngredients = ['ingredients-01', 'ingredients-04', 'ingredients-02'] as const
 export const labBakeSlot = 'collection-01'
 
-/** Macaron tower flavors (bottom → top). */
-export const macarons = [
-  { id: 'pistache', shell: '#A9B97F', filling: '#DCE2B4' },
-  { id: 'framboise', shell: '#C2566B', filling: '#F2CBD1' },
-  { id: 'caramel', shell: '#C98A4B', filling: '#8A4E22' },
-  { id: 'vanille', shell: '#F1E6CF', filling: '#FBF6EA' },
-  { id: 'cafe', shell: '#8B5E3C', filling: '#E3CDB0' },
-  { id: 'chocolat', shell: '#4A2A1E', filling: '#2A1510' },
-  { id: 'orange', shell: '#E39A4A', filling: '#F6DDB7' },
-  { id: 'sesame', shell: '#D9C49A', filling: '#B48A5A' },
-] as const
-export type MacaronId = (typeof macarons)[number]['id']
+/**
+ * The viennoiserie counter on the home page: the whole collection in 3D, on one turning plate, each piece a product
+ * of the collection above (same id, so names, notes and prices come from there).
+ */
+export const counter = ['croissant', 'painChocolat', 'amande', 'mini', 'pistache', 'chocolat'] as const
+export type CounterId = (typeof counter)[number]
 
 /** Collections page (brand profile "Our Collections"). */
 export const menuCollections = [
   { id: 'morning', slot: 'atelier-03' },
   { id: 'viennoiserie', slot: 'collection-01' },
   { id: 'brunch', slot: 'brunch-table' },
-  { id: 'savory', slot: 'collection-05' },
+  { id: 'savory', slot: 'interior-wide' },
   { id: 'sweet', slot: 'collection-06' },
-  { id: 'seasonal', slot: 'collection-08' },
+  { id: 'seasonal', slot: 'atelier-04' },
   /** "Drinks" in the brand profile: specialty coffee, Turkish coffee and Turkish tea. */
   { id: 'drinks', slot: 'atelier-02' },
 ] as const
@@ -76,12 +73,6 @@ export const ingredients = [
   { id: 'cocoa', slot: 'ingredients-03' },
   { id: 'butter', slot: 'ingredients-04' },
 ] as const
-
-/**
- * Guest quotes are SAMPLE COPY written for the layout — replace them with real reviews before launch
- * (locales → testimonials.quotes), then set this to false to remove the "sample quotes" label.
- */
-export const TESTIMONIALS_ARE_SAMPLES = true
 
 /**
  * Press logos for the marquee. Empty until real coverage exists: no logos are invented. Add one entry per

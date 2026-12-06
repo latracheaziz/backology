@@ -3,10 +3,8 @@ import { gsap } from '@/lib/gsap'
 import { stage } from '@/lib/store'
 import { useLang, useT } from '@/hooks/useLang'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { press, TESTIMONIALS_ARE_SAMPLES } from '@/content/data'
+import { press } from '@/content/data'
 import { Seal } from '@/components/Logo'
-
-type Quote = { text: string; by: string }
 
 /**
  * A marquee whose speed, direction and skew follow the scroll. Content is rendered twice and wrapped,
@@ -81,34 +79,33 @@ function Marquee({
 }
 
 /**
- * Kind words: the brand's four promises and guest quotes on counter-running marquees, plus a row of press
- * logos as soon as `press` in content/data.ts has entries.
+ * The brand's four promises on a marquee, plus a row of press logos as soon as `press` in content/data.ts has
+ * entries. No guest quotes until there are real ones: nothing here is invented.
  */
 export function Testimonials() {
   const { t, lang } = useLang()
   const tt = useT()
   const reduced = useReducedMotion()
   const promises = tt<string[]>('testimonials.promises')
-  const quotes = tt<Quote[]>('testimonials.quotes')
 
   return (
     <section
       id="kind-words"
-      className="relative z-10 overflow-hidden bg-noir pb-[8vh] pt-[16vh]"
+      className="relative z-10 overflow-hidden bg-noir pb-[14vh] pt-[16vh]"
       aria-labelledby="kw-title"
       lang={lang}
     >
-      <div className="wrap mb-14 flex flex-wrap items-end justify-between gap-4">
+      <div className="wrap mb-14">
         <h2 id="kw-title" className="lab text-champagne">
           {t(press.length ? 'testimonials.kickerPress' : 'testimonials.kicker')}
         </h2>
-        {TESTIMONIALS_ARE_SAMPLES && <p className="lab lab-sm text-muted">{t('testimonials.sample')}</p>}
       </div>
 
       <Marquee speed={36} label={t('testimonials.kicker')}>
         {promises.map((p) => (
           <div key={p} role="listitem" className="flex items-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-            <span className="display whitespace-nowrap px-[3vw] text-[clamp(54px,9vw,170px)] text-transparent [-webkit-text-stroke:1px_var(--champagne)]">
+            {/* outline drawn under a fill in the section's colour: hides the font's overlapping inner contours */}
+            <span className="display whitespace-nowrap px-[3vw] pb-[0.16em] text-[clamp(54px,9vw,170px)] text-noir [-webkit-text-stroke:2px_var(--champagne)] [paint-order:stroke_fill]">
               {p}
             </span>
             <Seal
@@ -147,24 +144,6 @@ export function Testimonials() {
           </Marquee>
         </div>
       )}
-
-      <div className={reduced ? 'mt-10' : 'mt-[6vh]'}>
-        <Marquee speed={28} reverse label={t('testimonials.kicker')}>
-          {quotes.map((q) => (
-            <figure
-              key={q.text}
-              role="listitem"
-              className="flex w-[min(520px,80vw)] shrink-0 flex-col justify-between border-s border-white/10 px-[2.4vw] py-2"
-              dir={lang === 'ar' ? 'rtl' : 'ltr'}
-            >
-              <blockquote className="serif text-[clamp(22px,2vw,32px)] italic leading-[1.25] text-creme rtl:not-italic">
-                “{q.text}”
-              </blockquote>
-              <figcaption className="lab lab-sm mt-5 text-muted">{q.by}</figcaption>
-            </figure>
-          ))}
-        </Marquee>
-      </div>
     </section>
   )
 }

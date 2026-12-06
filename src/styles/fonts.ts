@@ -1,36 +1,23 @@
-// Self-hosted fonts (@fontsource), imported per subset: Latin + Latin Extended (French) for the Latin families,
-// Arabic + Latin for the Arabic ones. The full per-weight stylesheets also declare Cyrillic, Greek and Vietnamese
-// faces the site never uses, which made up 60 % of the render-blocking CSS. Unicode ranges mean each file only
-// downloads when its characters are on screen.
-import '@fontsource/cormorant-garamond/latin-300.css'
-import '@fontsource/cormorant-garamond/latin-ext-300.css'
-import '@fontsource/cormorant-garamond/latin-400.css'
-import '@fontsource/cormorant-garamond/latin-ext-400.css'
-import '@fontsource/cormorant-garamond/latin-500.css'
-import '@fontsource/cormorant-garamond/latin-ext-500.css'
-import '@fontsource/cormorant-garamond/latin-300-italic.css'
-import '@fontsource/cormorant-garamond/latin-ext-300-italic.css'
-import '@fontsource/cormorant-garamond/latin-400-italic.css'
-import '@fontsource/cormorant-garamond/latin-ext-400-italic.css'
-import '@fontsource/manrope/latin-300.css'
-import '@fontsource/manrope/latin-ext-300.css'
-import '@fontsource/manrope/latin-400.css'
-import '@fontsource/manrope/latin-ext-400.css'
-import '@fontsource/manrope/latin-500.css'
-import '@fontsource/manrope/latin-ext-500.css'
-import '@fontsource/jetbrains-mono/latin-300.css'
-import '@fontsource/jetbrains-mono/latin-ext-300.css'
-import '@fontsource/jetbrains-mono/latin-400.css'
-import '@fontsource/jetbrains-mono/latin-ext-400.css'
-import '@fontsource/amiri/arabic-400.css'
-import '@fontsource/amiri/latin-400.css'
-import '@fontsource/amiri/arabic-700.css'
-import '@fontsource/amiri/latin-700.css'
-import '@fontsource/noto-naskh-arabic/arabic-400.css'
-import '@fontsource/noto-naskh-arabic/latin-400.css'
-import '@fontsource/noto-naskh-arabic/arabic-500.css'
-import '@fontsource/noto-naskh-arabic/latin-500.css'
+// Self-hosted fonts (@fontsource). Modern luxury pairing:
+// - Noto Serif Display (headlines, serif text): a high-contrast Didone-style serif with hairline serifs, Light for
+//   large titles and Regular for smaller serif lines. (Bodoni Moda was tried and dropped: it has no kerning for
+//   W, so "Write" read as "W rite".)
+// - Jost (body text, labels, buttons): a geometric sans in the spirit of Futura.
+// - Markazi Text (Arabic headlines) and IBM Plex Sans Arabic (Arabic text). Only their Arabic subsets are imported:
+//   Latin words and numbers inside Arabic text fall through to Noto Serif Display and Jost, so they match the English.
+// Unicode ranges mean each file only downloads when its characters are on screen.
+import '@fontsource-variable/noto-serif-display/wght.css'
+import '@fontsource-variable/noto-serif-display/wght-italic.css'
+import '@fontsource/jost/latin-400.css'
+import '@fontsource/jost/latin-ext-400.css'
+import '@fontsource/jost/latin-500.css'
+import '@fontsource/jost/latin-ext-500.css'
+import '@fontsource/markazi-text/arabic-500.css'
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css'
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css'
 
 /** Fonts the first screen needs — awaited by the preloader. */
-export const criticalFonts = ['300 1em "Cormorant Garamond"', '400 1em Manrope', '300 1em "JetBrains Mono"']
-export const criticalFontsAr = ['400 1em Amiri', '400 1em "Noto Naskh Arabic"']
+export const criticalFonts = ['300 1em "Noto Serif Display Variable"', '400 1em Jost']
+export const criticalFontsAr = ['500 1em "Markazi Text"', '400 1em "IBM Plex Sans Arabic"']
+/** Arabic text for loading the Arabic faces: without it the browser only fetches their Latin subset. */
+export const arabicSample = 'بيكولوجي'

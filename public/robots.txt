@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Replace example.com with your domain (or set VITE_SITE_URL and regenerate).
+# example.com is replaced with VITE_SITE_URL at build time (vite.config.ts).
 Sitemap: https://www.example.com/sitemap.xml

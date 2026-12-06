@@ -54,7 +54,7 @@ export function Footer() {
               ['/collection', 'nav.collection'],
               ['/atelier', 'nav.atelier'],
               ['/contact', 'nav.contact'],
-              ['/order', 'nav.order'],
+              ['/composer', 'nav.order'],
             ].map(([to, key]) => (
               <li key={to}>
                 <TLink to={to} className="u-link text-paper/80 hover:text-paper">

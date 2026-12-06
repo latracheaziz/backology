@@ -30,22 +30,20 @@ const homeShots = [
   ['08-lab-select', '#laboratory', 0.1],
   ['09-lab-craft', '#laboratory', 0.62],
   ['10-lab-finish', '#laboratory', 0.95],
-  ['11-glaze-pour', '#glaze', 0.45],
-  ['12-glaze-end', '#glaze', 0.98],
-  ['13-atelier', '#atelier', 'top'],
-  ['14-atelier-quote', '#atelier', 'mid'],
-  ['15-tower-open', '#tower', -0.3],
-  ['16-tower-fan', '#tower', 0.85],
-  ['17-kind-words', '#kind-words', 'top'],
-  ['18-order', '#order', 'top'],
-  ['19-order-form', '#order-form', 'top'],
-  ['20-footer', 'footer', 'end'],
+  ['11-atelier', '#atelier', 'top'],
+  ['12-atelier-quote', '#atelier', 'mid'],
+  ['13-counter-open', '#counter', 0.02],
+  ['14-counter-turn', '#counter', 0.5],
+  ['15-promises', '#kind-words', 'top'],
+  ['16-compose', '#compose', 'top'],
+  ['17-visit', '#visit', 'top'],
+  ['18-footer', 'footer', 'end'],
 ]
 
 const pages = [
   ['p-collection', '/collection'],
   ['p-atelier', '/atelier'],
-  ['p-order', '/order'],
+  ['p-composer', '/composer'],
   ['p-contact', '/contact'],
   ['p-404', '/nope'],
 ]
@@ -109,7 +107,14 @@ for (const vp of viewports) {
   await waitLoaded(page)
   for (const [name, sel, frac] of homeShots) {
     await scrollTo(page, sel, frac)
-    await wait(name.includes('collection') || name.includes('lab') || name.includes('tower') ? 2600 : 1600)
+    await wait(
+      name.includes('collection') ||
+        name.includes('lab') ||
+        name.includes('counter') ||
+        name.includes('compose')
+        ? 2600
+        : 1600,
+    )
     await page.screenshot({ path: path.join(dir, `${name}.png`) })
     console.log(`${vp.name} ${name}`)
   }

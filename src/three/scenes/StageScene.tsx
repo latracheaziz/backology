@@ -3,11 +3,11 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { Bloom, DepthOfField, EffectComposer, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing'
 import * as THREE from 'three'
-import { Entremet } from '../models/Entremet'
-import { ANCHOR_Y, CAKE_CENTER_Y } from '../models/entremetSpec'
+import { Croissant, type CroissantPart } from '../models/Croissant'
+import { anchorAt } from '../models/croissantShape'
 import { GlowPool, GoldDust, LightBeam } from '../models/Atmosphere'
 import { StudioEnv } from '../env/StudioEnv'
-import { anatomyState } from '../choreo'
+import { anatomyState, LABEL_COUNT } from '../choreo'
 import { clamp, damp, easeInOut, lerp, smoothstep } from '../math'
 import { pointer, stage, useStore } from '@/lib/store'
 import { loader } from '@/lib/loader'
@@ -33,6 +33,29 @@ function fit(w: number, h: number, fw: number, fh: number, aspect: number, fov: 
 /** Hero depth-of-field strength (bokeh radius in px at half resolution). */
 const BOKEH = 2.4
 
+/** The croissant's size on the stage (its model is about 2 units wide). */
+const SCALE = 1.45
+/** Vertical middle of the croissant, local units. */
+const MID_Y = 0.1
+
+/**
+ * Label anchors, top → bottom (same order as `layers` in data.ts): a point on the part each label names, and
+ * the part whose lift it follows. They sit on the flank that faces the label column once the croissant settles
+ * (the right in English, the left in Arabic, where the whole view is mirrored).
+ */
+type Anchor = { at: THREE.Vector3; part: 'crust' | 'lamination' | 'butter' | null }
+const anchors = (rtl: boolean): Anchor[] => {
+  const u = (x: number) => (rtl ? x : 1 - x)
+  return [
+    { at: anchorAt(u(0.66), Math.PI * 0.42, 1), part: 'crust' },
+    { at: anchorAt(u(0.7), 0.3, 0.86), part: 'lamination' },
+    { at: anchorAt(u(0.64), Math.PI * 0.42, 0.58), part: 'butter' },
+    { at: anchorAt(u(0.6), 0, 0.55), part: null },
+    { at: anchorAt(u(0.72), Math.PI * 1.7, 1), part: null },
+  ]
+}
+const LIFTED: CroissantPart[] = ['butter', 'lamination', 'crust']
+
 const RIGHT = new THREE.Vector3()
 const UP = new THREE.Vector3()
 const TARGET = new THREE.Vector3()
@@ -47,11 +70,13 @@ export default function StageScene({ quality, rtl, reduced }: Props) {
   const tilt = useRef<THREE.Group>(null)
   const center = useRef<THREE.Group>(null)
   const cake = useRef<THREE.Group>(null)
-  const layers = useRef<(THREE.Group | null)[]>([])
+  const scaled = useRef<THREE.Group>(null)
+  const parts = useRef<Partial<Record<CroissantPart, THREE.Group | null>>>({})
   const spot = useRef<THREE.SpotLight>(null)
   const spotTarget = useMemo(() => new THREE.Object3D(), [])
   const dof = useRef<DepthOfFieldEffect>(null)
   const s = useRef({ h: 0, a: 0, rot: 0.6, tx: 0, tz: 0, speed: 1, ready: 0 })
+  const ANCHOR_SET = useMemo(() => anchors(rtl), [rtl])
 
   // Report "stage ready" to the preloader once a few frames have rendered. The canvas only starts its frame
   // loop after compiling every shader in parallel (CanvasHost), so those frames no longer stall on compilation.
@@ -73,18 +98,19 @@ export default function StageScene({ quality, rtl, reduced }: Props) {
 
     // --- explosion ---------------------------------------------------------
     const ana = anatomyState(a)
-    for (let b = 0; b < 6; b++) {
-      const g = layers.current[b]
-      if (g) g.position.y = ana.offset[b]
+    for (const id of LIFTED) {
+      const g = parts.current[id]
+      if (g) g.position.y = ana.offset[id as keyof typeof ana.offset]
     }
-    if (center.current) center.current.position.y = -CAKE_CENTER_Y - ana.total / 2
-    stage.gapMm = Math.round(ana.total * 90)
+    if (center.current) center.current.position.y = -(MID_Y + ana.total / 2) * SCALE
+    // the croissant is about 12 cm across: one local unit ≈ 60 mm
+    stage.gapMm = Math.round(ana.total * 60)
 
-    // --- rotation: free spin in the hero, settles to a 3/4 view of the cut in the anatomy ----------
+    // --- rotation: free spin in the hero, settles to a 3/4 view of the open side in the anatomy ----------
     const settle = smoothstep(0.0, 0.14, a)
     if (!reduced) st.rot += dt * 0.17 * (1 - settle)
     if (settle > 0) {
-      const target = -0.3 + 0.62
+      const target = Math.PI + 0.35 * (rtl ? -1 : 1)
       const nearest = target + Math.PI * 2 * Math.round((st.rot - target) / (Math.PI * 2))
       st.rot = damp(st.rot, nearest, 3 * settle, dt)
     }
@@ -106,14 +132,14 @@ export default function StageScene({ quality, rtl, reduced }: Props) {
     const mobile = aspect < 0.9
     const dir = rtl ? -1 : 1
     const hero: Shot = mobile
-      ? { r: fit(2.9, 1.7, 0.86, 0.42, aspect, fov), elev: 0.42, az: 0, sx: 0, sy: 0.3 }
-      : { r: fit(2.9, 1.7, 0.46, 0.48, aspect, fov), elev: 0.42, az: 0, sx: 0.34 * dir, sy: 0.02 }
+      ? { r: fit(3, 1.5, 0.9, 0.4, aspect, fov), elev: 0.46, az: 0, sx: 0, sy: 0.3 }
+      : { r: fit(3, 1.5, 0.44, 0.44, aspect, fov), elev: 0.46, az: 0, sx: 0.36 * dir, sy: 0.17 }
     const dive: Shot = mobile
       ? { r: hero.r * 0.74, elev: 0.2, az: -0.55 * dir, sx: 0, sy: 0.22 }
       : { r: hero.r * 0.76, elev: 0.2, az: -0.55 * dir, sx: 0.14 * dir, sy: 0 }
     const anat: Shot = mobile
-      ? { r: fit(2.9, 3.6, 0.62, 0.46, aspect, fov), elev: 0.1, az: -0.3 * dir, sx: -0.2 * dir, sy: -0.04 }
-      : { r: fit(2.9, 3.6, 0.4, 0.8, aspect, fov), elev: 0.1, az: -0.3 * dir, sx: 0.03 * dir, sy: -0.02 }
+      ? { r: fit(3, 3, 0.7, 0.44, aspect, fov), elev: 0.2, az: -0.3 * dir, sx: -0.12 * dir, sy: -0.02 }
+      : { r: fit(3, 3, 0.36, 0.72, aspect, fov), elev: 0.2, az: -0.3 * dir, sx: -0.08 * dir, sy: -0.02 }
     const shot = mixShot(mixShot(hero, dive, easeInOut(h)), anat, easeInOut(smoothstep(0, 0.22, a)))
 
     const cosE = Math.cos(shot.elev)
@@ -150,13 +176,12 @@ export default function StageScene({ quality, rtl, reduced }: Props) {
     }
 
     // --- label anchors (screen space) ----------------------------------------------
-    camera.matrixWorld.extractBasis(RIGHT, UP, TMP)
-    for (let i = 0; i < 6; i++) {
-      const b = 5 - i
-      const edge = b === 5 ? 0.62 : b === 4 ? 1.05 : 1.0
-      const p = TARGET.set(0, ANCHOR_Y[b] + ana.offset[b], 0)
-      if (cake.current) cake.current.localToWorld(p)
-      p.addScaledVector(RIGHT, edge * dir).project(camera)
+    for (let i = 0; i < LABEL_COUNT; i++) {
+      const { at, part } = ANCHOR_SET[i]
+      const p = TARGET.copy(at)
+      if (part) p.y += ana.offset[part]
+      if (scaled.current) scaled.current.localToWorld(p)
+      p.project(camera)
       const anchor = stage.anchors[i]
       anchor.x = (p.x * 0.5 + 0.5) * size.width
       anchor.y = (-p.y * 0.5 + 0.5) * size.height
@@ -164,7 +189,7 @@ export default function StageScene({ quality, rtl, reduced }: Props) {
     }
   })
 
-  const dustCount = quality === 'high' ? 1100 : 380
+  const dustCount = quality === 'high' ? 650 : 240
   const debug = useStore(debugParams, (d) => d)
 
   return (
@@ -189,7 +214,9 @@ export default function StageScene({ quality, rtl, reduced }: Props) {
         <group ref={center}>
           <GlowPool />
           <group ref={cake}>
-            <Entremet layerRefs={layers} glazeColor={debug.glazeColor} />
+            <group ref={scaled} scale={SCALE}>
+              <Croissant parts={parts} quality={quality} />
+            </group>
           </group>
         </group>
       </group>

@@ -121,7 +121,7 @@ export default function AtelierPage() {
             </p>
             <div className="mt-12 flex flex-wrap gap-5">
               <Magnetic>
-                <TLink to="/order" className="btn-gold px-9 py-5" data-cursor="order">
+                <TLink to="/composer" className="btn-gold px-9 py-5" data-cursor="order">
                   <span data-magnetic-text>{t('nav.order')}</span>
                 </TLink>
               </Magnetic>

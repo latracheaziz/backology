@@ -3,7 +3,7 @@
  * Lab performance check in a real-GPU Chromium, with Lighthouse-like throttling.
  *   npm run build && npm run preview     (in another terminal)
  *   npm run perf                          → a table per page and profile
- * Options: BASE_URL (default http://localhost:4173), PAGES=home,collection,order, ONLY=mobile|desktop, TASKS=1
+ * Options: BASE_URL (default http://localhost:4173), PAGES=home,collection,composer, ONLY=mobile|desktop, TASKS=1
  *
  * Profiles: "mobile" = 390×844, 4× CPU slowdown, 150 ms RTT, 1.6 Mbps down (Lighthouse's mobile defaults);
  *           "desktop" = 1440×900, no CPU slowdown, 40 ms RTT, 10 Mbps.
@@ -14,7 +14,7 @@ import { chromium } from 'playwright'
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173'
 // route names without the leading slash (Git Bash rewrites "/x" in env vars into Windows paths); "home" is "/"
-const PAGES = (process.env.PAGES ?? 'home,collection,order')
+const PAGES = (process.env.PAGES ?? 'home,collection,composer')
   .split(',')
   .map((p) => (p === 'home' ? '/' : `/${p.replace(/^\/+/, '')}`))
 const PROFILES = [

@@ -8,15 +8,14 @@ import { Seo } from '@/components/Seo'
 import { Img } from '@/components/Img'
 import { AnatomyDiagram } from '@/components/AnatomyDiagram'
 import { Hero } from '@/sections/Hero'
-import { Anatomy } from '@/sections/Anatomy'
 import { Manifesto } from '@/sections/Manifesto'
 import { Collection } from '@/sections/Collection'
 import { Laboratory } from '@/sections/Laboratory'
-import { Glaze } from '@/sections/Glaze'
 import { Atelier } from '@/sections/Atelier'
-import { MacaronTower } from '@/sections/MacaronTower'
+import { Counter } from '@/sections/Counter'
 import { Testimonials } from '@/sections/Testimonials'
-import { OrderCta } from '@/sections/OrderCta'
+import { ComposeCta } from '@/sections/ComposeCta'
+import { Visit } from '@/sections/Visit'
 
 const StageCanvas = lazy(() => {
   loader.progress('stage', 0.15)
@@ -24,11 +23,11 @@ const StageCanvas = lazy(() => {
 })
 
 /**
- * Home: the stage canvas (hero specimen + anatomy explosion) is sticky behind the first two sections;
- * every later 3D moment has its own lazily-mounted canvas.
+ * Home: the stage canvas (the entrance world the hero flies through) is sticky behind the hero; every later 3D
+ * moment (the viennoiserie counter, the composer teaser) has its own lazily-mounted canvas.
  */
 export default function Home() {
-  const { t, rtl } = useLang()
+  const { t } = useLang()
   const reduced = useReducedMotion()
   const mobile = useIsMobile()
   const [gl] = useState(() => hasWebGL())
@@ -49,7 +48,7 @@ export default function Home() {
         >
           {gl ? (
             <Suspense fallback={null}>
-              <StageCanvas quality={quality} rtl={rtl} reduced={reduced} label={t('hero.specimen')} />
+              <StageCanvas quality={quality} reduced={reduced} label={t('hero.scene')} />
             </Suspense>
           ) : (
             <>
@@ -65,17 +64,16 @@ export default function Home() {
           )}
         </div>
         <Hero />
-        {gl && !reduced && <Anatomy />}
       </div>
-      {(!gl || reduced) && <AnatomyDiagram />}
+      <AnatomyDiagram />
       <Manifesto />
       <Collection />
       <Laboratory />
-      <Glaze />
       <Atelier />
-      <MacaronTower />
+      <Counter />
       <Testimonials />
-      <OrderCta />
+      <ComposeCta />
+      <Visit />
     </main>
   )
 }

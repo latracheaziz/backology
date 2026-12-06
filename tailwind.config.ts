@@ -24,11 +24,17 @@ export default {
         ink: '#1a1310',
         paper: '#f5efe6',
         muted: '#8c7b6e',
+        // the croissant palette: butter, crumb, golden wash, crust, the oven
+        beurre: '#f4e6be',
+        mie: '#fbf3dc',
+        dorure: '#d9952f',
+        croute: '#9a4e1c',
+        fournil: '#2b1a10',
       },
       fontFamily: {
         display: ['var(--font-display)'],
         body: ['var(--font-body)'],
-        mono: ['var(--font-mono)'],
+        label: ['var(--font-label)'],
       },
       screens: { xs: '420px', '3xl': '1800px' },
       transitionTimingFunction: {

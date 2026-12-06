@@ -1,7 +1,7 @@
 {
   "name": "Bakeology",
   "short_name": "Bakeology",
-  "description": "Artisan bakery, brunch & viennoiserie: Turkish baking meets French precision.",
+  "description": "Croissant atelier: croissants and viennoiserie, baked every morning.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#140e0b",

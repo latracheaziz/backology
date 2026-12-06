@@ -21,6 +21,12 @@
   --framboise: #8c2a3c;
   --pistache: #9daa7e;
   --caramel: #b8743a;
+  /* the croissant palette */
+  --beurre: #f4e6be;
+  --mie: #fbf3dc;
+  --dorure: #d9952f;
+  --croute: #9a4e1c;
+  --fournil: #2b1a10;
   /* Text */
   --text-dark: #1a1310;
   --text-light: #f5efe6;
@@ -28,18 +34,19 @@
   --text-muted-dark: #6e5e52;
 
   --gold-gradient: linear-gradient(135deg, #e8cf9b 0%, #c9a46a 45%, #9c7a43 100%);
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-display: 'Noto Serif Display Variable', 'Didot', 'Bodoni 72', 'Times New Roman', serif;
+  --font-body: 'Jost', 'Futura', system-ui, sans-serif;
+  --font-label: 'Jost', 'Futura', system-ui, sans-serif;
   --gutter: clamp(20px, 4.2vw, 72px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --nav-h: 76px;
 }
 
+/* Arabic letters come from Markazi Text and IBM Plex Sans Arabic; Latin words and numbers keep the English fonts */
 [dir='rtl'] {
-  --font-display: 'Amiri', 'Noto Naskh Arabic', serif;
-  --font-body: 'Noto Naskh Arabic', 'Amiri', serif;
-  --font-mono: 'JetBrains Mono', 'Noto Naskh Arabic', monospace;
+  --font-display: 'Noto Serif Display Variable', 'Markazi Text', serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Jost', system-ui, sans-serif;
+  --font-label: 'IBM Plex Sans Arabic', 'Jost', system-ui, sans-serif;
 }
 
 @layer base {
@@ -96,25 +103,31 @@ html.is-locked body {
   .display {
     font-family: var(--font-display);
     font-weight: 300;
-    line-height: 0.9;
-    letter-spacing: -0.018em;
+    line-height: 0.95;
+    letter-spacing: -0.012em;
+  }
+  .serif {
+    font-weight: 400;
+  }
+  [dir='rtl'] .display,
+  [dir='rtl'] .serif {
+    font-weight: 500;
   }
   [dir='rtl'] .display {
-    font-weight: 400;
-    line-height: 1.3;
+    line-height: 1.15;
     letter-spacing: 0;
   }
   .serif {
     font-family: var(--font-display);
   }
-  /* Tiny monospaced lab label */
+  /* Small tracked label */
   .lab {
-    font-family: var(--font-mono);
-    font-weight: 300;
+    font-family: var(--font-label);
+    font-weight: 400;
     font-size: 11px;
     line-height: 1.6;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.2em;
   }
   [dir='rtl'] .lab {
     letter-spacing: 0;
@@ -169,7 +182,7 @@ html.is-locked body {
     border: 1px solid var(--champagne);
     color: var(--noir-cacao);
     background: var(--champagne);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -199,7 +212,7 @@ html.is-locked body {
     align-items: center;
     gap: 0.75rem;
     border: 1px solid currentColor;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;

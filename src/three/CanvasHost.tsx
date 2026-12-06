@@ -13,7 +13,7 @@ export type CanvasHostProps = Omit<CanvasProps, 'children'> & {
 }
 
 /** Longest the canvas waits for parallel shader compilation before drawing anyway. */
-const MAX_WAIT_MS = 6000
+const MAX_WAIT_MS = 12000
 
 /**
  * Compiles every shader of the scene without blocking (KHR_parallel_shader_compile through compileAsync), then

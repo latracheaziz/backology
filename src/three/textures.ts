@@ -88,6 +88,10 @@ export const crumbTexture = () => procedural('crumb')
 export const strandsColor = () => procedural('strands-color', true)
 /** Same strands as a bump map. */
 export const strandsBump = () => procedural('strands-bump')
+/** A croissant's cut face: laminated sheets and open cells (colour map). */
+export const honeycombColor = () => procedural('honeycomb-color', true)
+/** Same cut face as a bump map. */
+export const honeycombBump = () => procedural('honeycomb-bump')
 
 /** Soft radial pool of light used under the specimen (one gradient: cheap enough to draw right here). */
 export const glowTexture = () => {

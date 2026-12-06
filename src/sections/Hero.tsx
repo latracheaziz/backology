@@ -6,8 +6,9 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 
 /**
- * Hero: the specimen floats on the shared stage canvas behind this section.
- * Intro: characters rise from blur after the preloader. Scroll: words drift apart, the camera dives.
+ * Hero: the entrance world is on the stage canvas behind this section, and scrolling through it flies the camera
+ * in, over the croissant and down the arches. Intro: characters rise from blur after the preloader. Scroll: the
+ * words drift apart and fade as you step inside.
  */
 export function Hero() {
   const { t, lang, rtl } = useLang()
@@ -16,7 +17,6 @@ export function Hero() {
   const loaded = useStore(ui, (s) => s.loaded)
   const reduced = useReducedMotion()
   const lines = tt<string[]>('hero.title')
-  const data = tt<string[]>('hero.data')
 
   useScrollProgress(ref, (p) => {
     stage.hero = p
@@ -58,6 +58,9 @@ export function Hero() {
       })
       tl.to(meta, { opacity: 0, y: -24, ease: 'none', stagger: 0.02 }, 0)
       tl.to(root.querySelector('[data-cue]'), { opacity: 0, ease: 'none' }, 0)
+      tl.to(root.querySelector('[data-scrim]'), { opacity: 0, ease: 'none' }, 0)
+      // the rest of the scroll is the flight itself
+      tl.to({}, { duration: tl.duration() * 1.9 })
     },
     { scope: ref, dependencies: [lang, reduced] },
   )
@@ -91,18 +94,24 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className={`relative z-10 ${reduced ? 'h-[100svh]' : 'h-[180vh]'}`}
+      className={`relative z-10 ${reduced ? 'h-[100svh]' : 'h-[300vh]'}`}
       aria-labelledby="hero-title"
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <div className="wrap relative flex h-full flex-col justify-end pb-[13vh] md:pb-[12vh]">
+        {/* keeps the words legible over the floor of the scene */}
+        <div
+          data-scrim
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[46vh] bg-gradient-to-t from-noir/85 via-noir/40 to-transparent"
+        />
+        <div className="wrap relative flex h-full flex-col justify-end pb-[11vh] md:pb-[9vh]">
           <p data-hero-meta className="lab text-champagne">
             {t('hero.eyebrow')}
           </p>
           <h1
             id="hero-title"
             data-hero-title
-            className="display mt-5 text-[clamp(60px,12.2vw,220px)] text-ivory md:mt-7"
+            className="display mt-4 text-[clamp(40px,4.5vw,84px)] text-ivory md:mt-5"
           >
             {lines.map((l, i) => (
               <span
@@ -114,27 +123,9 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p data-hero-meta className="mt-6 max-w-[34ch] text-[15px] text-paper/70 md:mt-9 md:text-[17px]">
+          <p data-hero-meta className="mt-5 max-w-[34ch] text-[15px] text-paper/75 md:mt-6 md:text-[17px]">
             {t('hero.sub')}
           </p>
-        </div>
-
-        {/* specimen annotations around the cake (desktop) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute end-[6vw] top-[19vh] hidden w-[300px] md:block"
-        >
-          <p data-hero-meta className="lab text-gold-light">
-            {t('hero.specimen')}
-          </p>
-          <span data-hero-meta className="mt-3 block h-px w-24 bg-champagne/60" />
-          <dl data-hero-meta className="mt-4 space-y-1">
-            {data.map((d) => (
-              <dd key={d} className="lab lab-sm text-muted">
-                {d}
-              </dd>
-            ))}
-          </dl>
         </div>
 
         <div

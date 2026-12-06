@@ -14,7 +14,7 @@ const LINKS = [
   { to: '/collection', key: 'nav.collection' },
   { to: '/atelier', key: 'nav.atelier' },
   { to: '/contact', key: 'nav.contact' },
-  { to: '/order', key: 'nav.order' },
+  { to: '/composer', key: 'nav.order' },
 ]
 
 /** Minimal sticky navbar: hides on scroll down, returns on scroll up, glass once scrolled. */
@@ -65,7 +65,7 @@ export function Nav() {
             <LangSwitcher className="hidden md:flex" />
             <SoundToggle />
             <Magnetic className="hidden md:inline-block">
-              <TLink to="/order" className="btn-gold h-11 rounded-full px-6" data-cursor="order">
+              <TLink to="/composer" className="btn-gold h-11 rounded-full px-6" data-cursor="order">
                 <span data-magnetic-text>{t('nav.order')}</span>
               </TLink>
             </Magnetic>

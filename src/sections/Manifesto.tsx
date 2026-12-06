@@ -123,7 +123,7 @@ export function Manifesto() {
         <div className="md:col-span-9">
           <p
             data-text
-            className="serif text-[clamp(30px,3.9vw,66px)] font-light leading-[1.16] text-ivory rtl:leading-[1.6]"
+            className="serif text-[clamp(30px,3.9vw,66px)] leading-[1.16] text-ivory rtl:leading-[1.45]"
           >
             {list.map((w, i) => (
               <span key={i}>

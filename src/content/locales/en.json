@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Bakeology — Artisan bakery, brunch & viennoiserie",
-    "description": "Bakeology brings the generosity of Turkish baking together with the precision of French viennoiserie. Baked fresh every day, with patience.",
+    "title": "Bakeology — Croissants & viennoiserie, baked every morning",
+    "description": "Bakeology is a croissant atelier: twenty-seven layers of butter and patience, baked every morning. Compose your own croissant and pick it up warm.",
     "collection": "Collections — Bakeology",
     "atelier": "The Atelier — Bakeology",
-    "order": "Order — Bakeology",
     "contact": "Contact — Bakeology",
-    "notFound": "Page not found — Bakeology"
+    "notFound": "Page not found — Bakeology",
+    "composer": "Compose your croissant — Bakeology"
   },
   "nav": {
     "home": "Home",
@@ -30,57 +30,50 @@
     "ready": "Ready"
   },
   "hero": {
-    "eyebrow": "Artisan bakery · Brunch · Viennoiserie",
-    "title": ["The science", "of sweet."],
-    "sub": "Where Turkish tradition meets the art of the croissant.",
-    "specimen": "SPECIMEN Nº 001 — ATELIER ENTREMET",
-    "data": ["Ø 180 MM", "6 LAYERS", "4 °C"],
-    "scroll": "Scroll to dissect"
+    "eyebrow": "Croissants & viennoiserie",
+    "title": ["The science", "of the croissant."],
+    "sub": "Twenty-seven layers of butter and patience, baked every morning.",
+    "scene": "A passage of arches leads to the glow of an oven. A butter croissant turns on a plinth inside a gold Bakeology ring, among sheaves of wheat and floating pastries.",
+    "scroll": "Scroll to step inside"
   },
   "anatomy": {
-    "kicker": "Anatomy of a dessert",
+    "kicker": "Anatomy of a croissant",
     "title": "Where every layer has a reason.",
-    "intro": "An entremet is architecture. Here is ours, layer by layer.",
+    "intro": "A croissant is architecture you can eat. Here is ours, sheet by sheet.",
     "layer": "Layer",
     "gap": "Gap",
     "texture": "Texture",
     "why": "Why",
     "layers": {
-      "decor": {
-        "name": "Gold leaf & macaron",
-        "label": "24K GOLD LEAF & MACARON",
-        "texture": "A crack, then a melt.",
-        "why": "The first look. Edible gold leaf and a hand-placed pistachio macaron hint at what waits underneath."
+      "crust": {
+        "name": "Egg-washed crust",
+        "label": "EGG-WASHED CRUST",
+        "texture": "Shatters, then melts.",
+        "why": "Brushed twice with egg and baked at 180 °C until it turns deep gold. The first bite should leave flakes on the plate."
       },
-      "glaze": {
-        "name": "Copper mirror glaze",
-        "label": "COPPER MIRROR GLAZE",
-        "texture": "Smooth, glossy, barely sweet.",
-        "why": "Poured at exactly 35 °C: any warmer it slides off, any cooler it sets. It keeps the mousse cool and perfectly smooth."
+      "lamination": {
+        "name": "Lamination",
+        "label": "LAMINATION, 27 LAYERS",
+        "texture": "Light, layered, airy.",
+        "why": "Three single folds turn one sheet of butter into twenty-seven, with a rest in the cold between each fold so the layers never merge."
       },
-      "mousse": {
-        "name": "Vanilla & cardamom mousse",
-        "label": "VANILLA & CARDAMOM MOUSSE",
-        "texture": "Airy, almost whipped cream.",
-        "why": "Madagascar vanilla rounds it, cardamom wakes it up. Whipped at 4 °C to keep every bubble."
+      "butter": {
+        "name": "Churned butter",
+        "label": "CHURNED BUTTER",
+        "texture": "Rich and clean.",
+        "why": "Folded in cold, at 4 °C, so it stays a sheet of its own instead of melting into the dough. In the oven its water turns to steam and lifts every layer."
       },
-      "sponge": {
-        "name": "Almond sponge",
-        "label": "ALMOND SPONGE",
-        "texture": "Soft and gently moist.",
-        "why": "It carries the structure and drinks just enough syrup to stay tender to the last bite."
+      "crumb": {
+        "name": "Honeycomb crumb",
+        "label": "HONEYCOMB CRUMB",
+        "texture": "Open, tender, buttery.",
+        "why": "The steam from the butter leaves these open cells behind. Bakers call it the honeycomb: it is how you tell a croissant laminated by hand."
       },
-      "cremeux": {
-        "name": "Antep pistachio crémeux",
-        "label": "ANTEP PISTACHIO CRÉMEUX",
-        "texture": "Dense, silky, intense.",
-        "why": "The heart of the dessert. Antep pistachios, roasted in-house, give the recipe its Turkish accent."
-      },
-      "base": {
-        "name": "Kadayıf crunch",
-        "label": "KADAYIF CRUNCH",
-        "texture": "Crisp, buttery, golden.",
-        "why": "Kadayıf threads roasted in brown butter replace the usual shortbread: a nod to künefe, and the contrast that makes it all work."
+      "dough": {
+        "name": "Slow dough",
+        "label": "SLOW-FERMENTED DOUGH",
+        "texture": "Soft, with a gentle tang.",
+        "why": "Flour, milk, a little sugar and yeast, fermented fourteen hours in the cold. Time does what no improver can."
       }
     }
   },
@@ -91,59 +84,47 @@
   },
   "collection": {
     "kicker": "The signature collection",
-    "title": "Eight specimens, baked every day.",
-    "intro": "From the viennoiserie counter to the Turkish oven, the pieces that tell our story.",
+    "title": "Six croissants, baked every day.",
+    "intro": "Laminated by hand and baked fresh every morning: the croissants of our viennoiserie counter.",
     "hint": "Keep scrolling",
     "cta": "See all collections",
     "price": "Price",
     "items": {
       "croissant": {
         "name": "Butter croissant",
-        "category": "Viennoiserie",
+        "category": "Classic",
         "notes": "Churned butter, twenty-seven layers, an open, golden crumb.",
-        "spec": "27 LAYERS / 210 °C"
+        "spec": "27 LAYERS / 180 °C"
       },
       "painChocolat": {
         "name": "Pain au chocolat",
-        "category": "Viennoiserie",
-        "notes": "Two batons of 64% dark chocolate in crisp, flaky pastry.",
-        "spec": "64% CACAO / 200 °C"
+        "category": "Classic",
+        "notes": "Two batons of dark chocolate rolled into crisp, flaky pastry.",
+        "spec": "2 BATONS / 27 LAYERS"
       },
       "amande": {
         "name": "Almond croissant",
-        "category": "Viennoiserie",
-        "notes": "House frangipane, toasted flaked almonds, a light syrup.",
+        "category": "Filled",
+        "notes": "Filled with almond cream, topped with more of it and toasted flaked almonds.",
         "spec": "TWICE BAKED / 180 °C"
       },
-      "simit": {
-        "name": "Sesame simit",
-        "category": "Turkish classic",
-        "notes": "A ring dipped in grape molasses and rolled in toasted sesame.",
-        "spec": "Ø 140 MM / 230 °C"
+      "mini": {
+        "name": "Mini croissants",
+        "category": "To share",
+        "notes": "Three small butter croissants: for the table, or for a lighter morning.",
+        "spec": "3 PIECES / 27 LAYERS"
       },
-      "borek": {
-        "name": "Feta & spinach börek",
-        "category": "Savory oven",
-        "notes": "Buttered yufka sheets, feta, fresh spinach and dill.",
-        "spec": "12 SHEETS / 190 °C"
+      "pistache": {
+        "name": "Pistachio croissant",
+        "category": "Filled",
+        "notes": "Split and filled with cream, finished with a pistachio drizzle and crushed pistachios.",
+        "spec": "PISTACHIO / CREAM-FILLED"
       },
-      "baklava": {
-        "name": "Pistachio baklava",
-        "category": "Sweet baking",
-        "notes": "Forty sheets of filo, Antep pistachios, lemon syrup.",
-        "spec": "40 SHEETS / 170 °C"
-      },
-      "kunefe": {
-        "name": "Künefe",
-        "category": "Sweet baking",
-        "notes": "Crisp kadayıf, melting cheese, served piping hot.",
-        "spec": "SERVED AT 70 °C"
-      },
-      "entremet": {
-        "name": "Atelier entremet",
-        "category": "Signature creation",
-        "notes": "Pistachio, vanilla-cardamom, kadayıf, copper mirror glaze.",
-        "spec": "6 LAYERS / Ø 180 MM"
+      "chocolat": {
+        "name": "Chocolate croissant",
+        "category": "Dipped",
+        "notes": "A butter croissant dipped whole in glossy chocolate.",
+        "spec": "DIPPED / 27 LAYERS"
       }
     },
     "counter": "Piece"
@@ -169,8 +150,8 @@
       },
       "finish": {
         "title": "Finish",
-        "body": "The bake, the glaze, the gold leaf. The last gesture is the one you see.",
-        "measures": ["BAKE — 180 °C, 18 MIN", "GLAZE — 35 °C", "GOLD — 24 K"]
+        "body": "The egg wash, the bake, the rest on the rack. The last gesture is the one you see.",
+        "measures": ["BAKE — 180 °C, 18 MIN", "EGG WASH — 2 COATS", "REST — 10 MIN"]
       }
     },
     "figs": {
@@ -205,10 +186,6 @@
     "hint": "Turn the dial",
     "house": "House setting"
   },
-  "glaze": {
-    "label": "MIRROR GLAZE — 35 °C",
-    "line": "Poured at 35 °C. Not a degree more."
-  },
   "atelier": {
     "kicker": "Our story",
     "title": "It began at a family table.",
@@ -231,127 +208,11 @@
     },
     "cta": "Read our story"
   },
-  "tower": {
-    "kicker": "The macaron tower",
-    "title": "Eight flavors, one architecture.",
-    "hint": "Drag to rotate · click a macaron",
-    "hintTouch": "Tap a macaron",
-    "close": "Close",
-    "flavor": "Flavor",
-    "flavors": {
-      "pistache": {
-        "name": "Antep pistachio",
-        "notes": "Roasted pistachio ganache, a touch of fleur de sel.",
-        "spec": "GANACHE 8 G / SERVE AT 18 °C"
-      },
-      "framboise": {
-        "name": "Raspberry & rose",
-        "notes": "Raspberry confit heart, rosewater ganache.",
-        "spec": "CONFIT 3 G / SERVE AT 16 °C"
-      },
-      "caramel": {
-        "name": "Salted butter caramel",
-        "notes": "Caramel cooked to 180 °C, salted churned butter.",
-        "spec": "CARAMEL 180 °C / SERVE AT 18 °C"
-      },
-      "vanille": {
-        "name": "Madagascar vanilla",
-        "notes": "Whipped ganache, pods infused for twenty-four hours.",
-        "spec": "24 H INFUSION / SERVE AT 16 °C"
-      },
-      "cafe": {
-        "name": "Turkish coffee & cardamom",
-        "notes": "Extra-fine ground coffee, crushed green cardamom.",
-        "spec": "0.1 MM GRIND / SERVE AT 18 °C"
-      },
-      "chocolat": {
-        "name": "70% dark chocolate",
-        "notes": "An intense ganache with a gently woody finish.",
-        "spec": "70% CACAO / SERVE AT 18 °C"
-      },
-      "orange": {
-        "name": "Orange & orange blossom",
-        "notes": "Candied zest, orange blossom ganache.",
-        "spec": "ZEST 2 G / SERVE AT 16 °C"
-      },
-      "sesame": {
-        "name": "Sesame & tahini",
-        "notes": "Tahini ganache, toasted black sesame, a thread of pekmez.",
-        "spec": "30% TAHINI / SERVE AT 18 °C"
-      }
-    },
-    "list": "The flavors"
-  },
   "testimonials": {
-    "kicker": "Kind words",
-    "kickerPress": "Press & kind words",
+    "kicker": "Our promises",
+    "kickerPress": "Our promises, and the press",
     "press": "In the press",
-    "promises": ["Fresh daily", "Honest ingredients", "Patient craft", "Warm welcome"],
-    "quotes": [
-      {
-        "text": "The morning simit tastes like my summers in Istanbul.",
-        "by": "Guest — weekend brunch"
-      },
-      {
-        "text": "A croissant of rare precision. You can feel all twenty-seven layers.",
-        "by": "Guest — viennoiserie counter"
-      },
-      {
-        "text": "Fifty boxes for the team, every one perfect, every one still warm.",
-        "by": "Corporate order"
-      },
-      {
-        "text": "The künefe arrives piping hot and the cheese stretches. Exactly right.",
-        "by": "Guest — evening"
-      },
-      {
-        "text": "The Brunch Board is made for sharing, but nobody wants to share.",
-        "by": "Guest — family brunch"
-      }
-    ],
-    "sample": "Sample quotes, to be replaced with real reviews"
-  },
-  "order": {
-    "kicker": "Orders & occasions",
-    "title": "Order your creation.",
-    "intro": "A brunch to share, a box to say thank you, an entremet to celebrate. Tell us the occasion and we will bake the rest.",
-    "start": "Start",
-    "formTitle": "Your request",
-    "fields": {
-      "name": "Full name",
-      "phone": "Phone",
-      "date": "Preferred date",
-      "occasion": "Occasion",
-      "dessert": "Creation",
-      "message": "Your message",
-      "messageHint": "Number of guests, allergies, inscription…"
-    },
-    "choose": "Choose…",
-    "occasions": [
-      "Birthday",
-      "Wedding & engagement",
-      "Corporate & gifting",
-      "Ramadan & Eid",
-      "Brunch at home",
-      "Other"
-    ],
-    "extras": ["The Bakeology Box", "The Brunch Board", "Made to order"],
-    "submit": "Send request",
-    "sending": "Sending…",
-    "errors": {
-      "name": "Enter your name.",
-      "phone": "Enter a valid number, including the country code.",
-      "date": "Choose a date from tomorrow onwards.",
-      "occasion": "Choose an occasion.",
-      "dessert": "Choose a creation.",
-      "submit": "The request did not send. Check your connection and try again."
-    },
-    "success": {
-      "title": "Request sent.",
-      "body": "Thank you, {{name}}. We will get back to you within 24 hours to confirm the details.",
-      "again": "Make another request"
-    },
-    "required": "Required field"
+    "promises": ["Fresh daily", "Honest ingredients", "Patient craft", "Warm welcome"]
   },
   "contact": {
     "title": "Visit us",
@@ -478,13 +339,6 @@
       "nextTitle": "The next chapter",
       "next": "Bakeology looks ahead to growing its presence across Saudi Arabia, expanding its brunch and catering services, and building partnerships with hotels, offices, and lifestyle brands, while continuing to refine its craft and consider more sustainable practices."
     },
-    "order": {
-      "kicker": "Occasions",
-      "title": "Brunch, gatherings & catering",
-      "intro": "From a quiet weekend brunch to a family gathering or an office meeting, Bakeology brings the table to you. Our team prepares brunch platters, pastry boxes, and bakery spreads that suit the size and style of each occasion, with the same fresh-baked care in every order.",
-      "giftingTitle": "Personal & corporate gifting",
-      "gifting": "A warm box of pastries is one of the simplest ways to say thank you. Choose from our ready gift boxes, or work with our team to create a box for a person, an occasion, or a brand. Whether one box or one hundred, each is baked fresh and packed with the same attention."
-    },
     "contact": {
       "kicker": "Contact",
       "title": "Write to us, follow the bake.",
@@ -511,6 +365,152 @@
       "title": "This page never came out of the oven.",
       "body": "The link may be wrong. Head back home to keep exploring.",
       "cta": "Back to home"
+    }
+  },
+  "counter": {
+    "kicker": "The viennoiserie counter",
+    "title": "Turn it in your hand.",
+    "hint": "Drag to look around, click a piece to bring it forward.",
+    "hintTouch": "Scroll to turn the plate.",
+    "list": "On the counter",
+    "card": "The piece in front",
+    "compose": "Or compose your own croissant"
+  },
+  "compose": {
+    "kicker": "Made to your taste",
+    "title": "Compose your croissant.",
+    "body": "Savoury or sweet, choose what goes inside. We slice it, fill it and have it ready when you arrive.",
+    "steps": ["Choose savoury or sweet", "Pick up to four fillings", "Choose when to pick it up"],
+    "cta": "Compose your croissant",
+    "preview": "A croissant being filled, one ingredient at a time"
+  },
+  "visit": {
+    "title": "Come by while it’s warm.",
+    "body": "The first tray leaves the oven at opening. Here is where to find us, and when."
+  },
+  "composer": {
+    "kicker": "Made to order",
+    "title": "Compose your croissant.",
+    "intro": "A butter croissant, sliced while it’s fresh and filled the way you like it. Pick it up warm.",
+    "preview": "Live preview of your croissant",
+    "previewHint": "Drag to turn it",
+    "steps": {
+      "style": "Savoury or sweet",
+      "fillings": "Fillings",
+      "quantity": "How many",
+      "note": "Note for the kitchen",
+      "details": "Your details",
+      "pickup": "Pickup time"
+    },
+    "style": {
+      "savoury": "Savoury",
+      "sweet": "Sweet"
+    },
+    "styleHint": {
+      "savoury": "Cheese, turkey, salmon, vegetables",
+      "sweet": "Creams, fruit, chocolate"
+    },
+    "fillingsHint": "Up to {{max}}. They go in in the order you choose them.",
+    "fillingsCount": "{{count}} of {{max}}",
+    "fillings": {
+      "turkey": {
+        "name": "Smoked turkey"
+      },
+      "emmental": {
+        "name": "Emmental"
+      },
+      "cheddar": {
+        "name": "Cheddar"
+      },
+      "mozzarella": {
+        "name": "Mozzarella"
+      },
+      "tomato": {
+        "name": "Tomato"
+      },
+      "salmon": {
+        "name": "Smoked salmon"
+      },
+      "caviar": {
+        "name": "Caviar"
+      },
+      "corn": {
+        "name": "Sweet corn"
+      },
+      "chocolate": {
+        "name": "Dark chocolate"
+      },
+      "pistachio": {
+        "name": "Pistachio cream"
+      },
+      "praline": {
+        "name": "Hazelnut praline"
+      },
+      "strawberry": {
+        "name": "Strawberries"
+      },
+      "caramel": {
+        "name": "Salted caramel"
+      },
+      "qishta": {
+        "name": "Qishta & honey"
+      }
+    },
+    "fewer": "One fewer",
+    "more": "One more",
+    "each": "each",
+    "notePlaceholder": "e.g. no mayo, extra crispy",
+    "name": "Your name",
+    "phone": "Mobile number (optional)",
+    "phonePlaceholder": "05X XXX XXXX",
+    "phoneHint": "Only to reach you if something changes with your order.",
+    "pickup": "Pickup time",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "dayInline": {
+      "0": "today",
+      "1": "tomorrow"
+    },
+    "noSlots": "No pickup times are left. Ordering opens again tomorrow morning.",
+    "summary": "Your order",
+    "base": "Butter croissant, sliced",
+    "quantity": "Quantity",
+    "total": "Total",
+    "payAtPickup": "You pay when you pick it up.",
+    "submit": "Send order",
+    "sending": "Sending…",
+    "errors": {
+      "fillingsNone": "Choose at least one filling.",
+      "fillingsMax": "Choose up to {{max}} fillings.",
+      "quantity": "Choose between 1 and {{max}}.",
+      "note": "Keep the note under {{max}} characters.",
+      "name": "Enter your name so we know whose order it is.",
+      "nameLong": "Use 60 characters or fewer.",
+      "phone": "Enter a Saudi mobile number like 05X XXX XXXX, or leave it empty.",
+      "slot": "Choose a pickup time.",
+      "slotGone": "That time has passed. Choose another one.",
+      "submit": "The order did not send. Check your connection and try again."
+    },
+    "done": {
+      "number": "Order {{number}}",
+      "ready": "Your croissant will be ready {{day}} at {{time}}.",
+      "whatsapp": "WhatsApp opened with your order. Send the message there so it reaches the kitchen.",
+      "whatsappAgain": "Open WhatsApp again",
+      "endpoint": "The kitchen has your order. Give this number when you pick it up.",
+      "local": "Online ordering isn’t connected yet, so this order has not reached the bakery. It is saved on this device only.",
+      "recap": "Order summary",
+      "again": "Compose another",
+      "home": "Back to home"
+    },
+    "message": {
+      "title": "New order {{number}}",
+      "name": "Name",
+      "phone": "Mobile",
+      "pickup": "Pickup",
+      "item": "Croissant, {{style}}",
+      "fillings": "Fillings",
+      "note": "Note",
+      "total": "Total"
     }
   }
 }

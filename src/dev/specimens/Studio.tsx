@@ -8,7 +8,6 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows } from '@react-three/drei'
 import * as THREE from 'three'
 import { StudioEnv } from '@/three/env/StudioEnv'
-import { Entremet } from '@/three/models/Entremet'
 import { crumbTexture, grainTexture, strandsBump, strandsColor, texturesReady } from '@/three/textures'
 import { BUILDERS, type SpecimenId } from './products'
 
@@ -90,16 +89,11 @@ function Plinth() {
   )
 }
 
-/** Camera elevation per specimen: flat pieces are shot from higher up, the tall entremet almost level. */
+/** Camera elevation per specimen: flat pieces are shot from higher up. */
 const ELEVATION: Partial<Record<SpecimenId, number>> = {
   croissant: 30,
   amande: 30,
   painChocolat: 27,
-  simit: 40,
-  borek: 27,
-  baklava: 34,
-  kunefe: 42,
-  entremet: 18,
   flour: 26,
   vanilla: 44,
   cocoa: 30,
@@ -116,8 +110,7 @@ const CENTER_Y = -0.06
  */
 function Product() {
   const group = useRef<THREE.Group>(null)
-  const object = useMemo(() => (id === 'entremet' ? null : BUILDERS[id]()), [])
-  const refs = useRef<(THREE.Group | null)[]>([])
+  const object = useMemo(() => BUILDERS[id](), [])
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const size = useThree((s) => s.size)
   useLayoutEffect(() => {
@@ -192,7 +185,11 @@ function Product() {
     }
     frame(d, lift)
   }, [camera, size])
-  return <group ref={group}>{object ? <primitive object={object} /> : <Entremet layerRefs={refs} />}</group>
+  return (
+    <group ref={group}>
+      <primitive object={object} />
+    </group>
+  )
 }
 
 function Ready() {

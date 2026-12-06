@@ -17,9 +17,8 @@ specimen renders have their own script (below).
 
 - **Cropped from the brand renders** you supplied (replace with real photography when it exists):
   hero-poster, hero-poster-portrait, atelier-01…04, interior-wide, brunch-table, visit-exterior, og-image.
-- **3D product specimens** (each piece modelled procedurally and rendered on the stone plinth by
-  `npm run specimens`): collection-01…08, ingredients-01…04. They are good stand-ins but they are renders. Real
-  photography of the bakery's own pieces is still the priority; the prompts below describe the same framing.
+- **The bakery's own photos**: collection-01…06, the six croissants (upscaled and set on the plinth).
+- **3D specimens** (modelled procedurally and rendered on the plinth by `npm run specimens`): ingredients-01…04.
   Dropping a photo in replaces a specimen for good: `npm run specimens` skips any file it did not render itself.
 
 ---
@@ -40,57 +39,22 @@ end with the same style line, so the set looks like one shoot:
 
 ---
 
-## Signature collection — 1200×1500 min (4:5)
+## Signature collection — 1536×1920 (4:5)
 
-Used in the home page collection and on the Collection page.
+Used in the home page collection, on the Collection page and in the order form. These are the bakery's own
+photos, upscaled 4× and set on the site's plinth by `scripts/product-photo.py` (see the README, "Product photos").
 
-**collection-01 — Butter croissant**
+| Slot | Product | Also used for |
+| --- | --- | --- |
+| collection-01 | Butter croissant | "The viennoiserie counter" (Collection page), the laboratory's bake lens |
+| collection-02 | Pain au chocolat | |
+| collection-03 | Almond croissant | |
+| collection-04 | Mini croissants | |
+| collection-05 | Pistachio croissant | |
+| collection-06 | Chocolate croissant | "The sweet finish" (Collection page) |
 
-```
-luxury artisan pâtisserie, a single butter croissant on a dark stone plinth, one end torn open to show the honeycomb crumb and crisp laminated layers, a few golden flakes scattered, copper rim light, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
-
-**collection-02 — Pain au chocolat**
-
-```
-luxury artisan pâtisserie, a pain au chocolat cut in half showing two batons of dark chocolate inside flaky golden layers, on dark slate, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
-
-**collection-03 — Almond croissant**
-
-```
-luxury artisan pâtisserie, an almond croissant dusted with icing sugar and toasted flaked almonds, frangipane visible at the seam, on a brushed gold tray, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
-
-**collection-04 — Sesame simit**
-
-```
-luxury artisan pâtisserie, a Turkish sesame simit ring with a deep mahogany crust from grape molasses and dense toasted sesame, standing slightly tilted on linen, a wisp of steam, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
-
-**collection-05 — Feta & spinach börek** (also "The savory oven" on the Collection page)
-
-```
-luxury artisan pâtisserie, a square of feta and spinach börek on a copper tray, golden buttered yufka layers, one piece lifted to show the filling with dill, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
-
-**collection-06 — Pistachio baklava** (also "The sweet finish")
-
-```
-luxury artisan pâtisserie, three diamonds of Antep pistachio baklava glistening with syrup, bright green pistachio crumbs, on a dark brass plate, macro, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
-
-**collection-07 — Künefe**
-
-```
-luxury artisan pâtisserie, künefe in a small round copper pan, crisp golden kadayıf threads, molten cheese stretching on a fork, crushed pistachio, rising steam, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
-
-**collection-08 — Atelier entremet** (also "Seasonal & celebration")
-
-```
-luxury artisan pâtisserie, a round entremet with a copper-brown mirror glaze and drips, a pistachio macaron and gold leaf flakes on top, one slice removed to show the layers (kadayıf base, pistachio crémeux, almond sponge, vanilla mousse), on a gold board, dark moody food photography, deep cacao brown background, single warm top light, champagne gold accents, glossy textures, shallow depth of field, editorial, Hasselblad, 85mm, minimal, high-end magazine --ar 4:5
-```
+For a new product, photograph it on a plain light background, from the side at about table height, with the whole
+piece in frame. The script does the rest.
 
 ## Ingredients — 1200×1200 min (1:1)
 
@@ -195,13 +159,13 @@ luxury artisan pâtisserie, the copper-glazed entremet with gold leaf on a dark 
 
 | Slot | Min size | Ratio | Used in |
 | --- | --- | --- | --- |
-| collection-01…08 | 1200×1500 | 4:5 | Collection section, Collection page |
+| collection-01…06 | 1536×1920 | 4:5 | Collection section, Collection page, order form |
 | ingredients-01…04 | 1200×1200 | 1:1 | Collection page, Laboratory fallback (01, 04) |
 | atelier-01 | 400×600 | 2:3 | Atelier |
 | atelier-02 | 400×840 | 10:21 | Atelier, Collection page (Coffee & tea) |
 | atelier-03 | 620×760 | 4:5 | Atelier, Collection page (Morning bake) |
-| atelier-04 | 1750×1136 | 3:2 | reserve |
-| interior-wide | 1376×644 | 32:15 | Atelier page |
+| atelier-04 | 1750×1136 | 3:2 | Collection page (Seasonal & celebration) |
+| interior-wide | 1376×644 | 32:15 | Atelier page, Collection page (The savory oven) |
 | brunch-table | 1500×1168 | 9:7 | Collection, Atelier and Order pages |
 | visit-exterior | 1677×938 | 16:9 | reserve |
 | hero-poster | 2048×1152 | 16:9 | Hero without WebGL |

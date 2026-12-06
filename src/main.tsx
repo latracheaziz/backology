@@ -14,11 +14,11 @@ import { requestTextures } from './three/textureWorker'
 if (location.pathname === '/' && hasWebGL()) {
   void import('./three/StageCanvas')
   void import('./three/CanvasHost')
-  requestTextures(['grain', 'crumb', 'strands-color', 'strands-bump'])
+  requestTextures(['grain', 'honeycomb-color', 'honeycomb-bump'])
 }
 
-// French is bundled, so this resolves at once; English or Arabic visitors wait for one small chunk (the boot
-// screen in index.html is already showing)
+// English is bundled, so this resolves at once; Arabic visitors wait for one small chunk (the boot screen in
+// index.html is already showing)
 const start = () =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

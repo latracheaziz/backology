@@ -181,19 +181,3 @@ export function instanced(
   m.castShadow = true
   return m
 }
-
-/** A small irregular crumb (pistachio, nut): a jittered icosahedron. */
-export function crumbGeometry(seed: number) {
-  const g = new THREE.IcosahedronGeometry(1, 0)
-  const r = mulberry32(seed)
-  const p = g.getAttribute('position') as THREE.BufferAttribute
-  const cache = new Map<string, number>()
-  for (let i = 0; i < p.count; i++) {
-    const key = `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`
-    if (!cache.has(key)) cache.set(key, 0.7 + r() * 0.6)
-    const k = cache.get(key)!
-    p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.7, p.getZ(i) * k)
-  }
-  g.computeVertexNormals()
-  return g
-}

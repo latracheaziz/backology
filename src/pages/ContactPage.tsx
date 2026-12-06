@@ -29,7 +29,7 @@ export default function ContactPage() {
               {t('pages.contact.visit.title')}
             </h2>
             <p className="mt-6 max-w-[46ch] text-paper/70">{t('pages.contact.visit.body')}</p>
-            <TLink to="/order" className="btn-gold mt-10 h-12 rounded-full px-7" data-cursor="order">
+            <TLink to="/composer" className="btn-gold mt-10 h-12 rounded-full px-7" data-cursor="order">
               {t('pages.contact.visit.cta')}
             </TLink>
           </div>

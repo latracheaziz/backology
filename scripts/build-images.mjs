@@ -26,7 +26,9 @@ const font = (pkg, file) => {
   const buf = fs.readFileSync(path.join(root, 'node_modules/@fontsource', pkg, 'files', file))
   return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))
 }
-const mono = font('jetbrains-mono', 'jetbrains-mono-latin-400-normal.woff')
+const sans = font('jost', 'jost-latin-500-normal.woff')
+// The headline font only ships as a variable woff2, which opentype.js cannot read; the placeholders use Cormorant (also
+// the logo's source, see build-brand.mjs)
 const serifItalic = font('cormorant-garamond', 'cormorant-garamond-latin-400-italic.woff')
 
 /** text → SVG path data, anchored start|middle|end, tracking in em */
@@ -59,14 +61,12 @@ const CROPS = {
 
 // ---------- Placeholders: "specimen plates" ----------
 const PLACEHOLDERS = {
-  'collection-01': { name: 'Croissant au beurre', tint: '#D9A85B', size: [1200, 1500] },
-  'collection-02': { name: 'Pain au chocolat', tint: '#7A4430', size: [1200, 1500] },
-  'collection-03': { name: 'Croissant aux amandes', tint: '#C9A46A', size: [1200, 1500] },
-  'collection-04': { name: 'Simit au sésame', tint: '#A8692F', size: [1200, 1500] },
-  'collection-05': { name: 'Börek feta & épinards', tint: '#7F8F5A', size: [1200, 1500] },
-  'collection-06': { name: 'Baklava pistache', tint: '#9DAA7E', size: [1200, 1500] },
-  'collection-07': { name: 'Künefe', tint: '#C0602E', size: [1200, 1500] },
-  'collection-08': { name: 'Entremet Atelier', tint: '#C77B43', size: [1200, 1500] },
+  'collection-01': { name: 'Butter croissant', tint: '#D9A85B', size: [1536, 1920] },
+  'collection-02': { name: 'Pain au chocolat', tint: '#7A4430', size: [1536, 1920] },
+  'collection-03': { name: 'Almond croissant', tint: '#C9A46A', size: [1536, 1920] },
+  'collection-04': { name: 'Mini croissants', tint: '#B8743A', size: [1536, 1920] },
+  'collection-05': { name: 'Pistachio croissant', tint: '#9DAA7E', size: [1536, 1920] },
+  'collection-06': { name: 'Chocolate croissant', tint: '#4A2A1E', size: [1536, 1920] },
   'ingredients-01': { name: 'Farine de blé', tint: '#E8D9C0', size: [1200, 1200] },
   'ingredients-02': { name: 'Vanille de Madagascar', tint: '#8C6A3A', size: [1200, 1200] },
   'ingredients-03': { name: 'Fèves de cacao', tint: '#6B3A26', size: [1200, 1200] },
@@ -116,10 +116,10 @@ function placeholderSvg(slot, { name, tint, size: [w, h] }, index) {
 <path d="${crop}" fill="none" stroke="${gold}" stroke-width="1.6"/>
 <path fill="#F2E8D9" fill-opacity=".88" d="${textPath(serifItalic, name, cx, h * 0.34, w * 0.085, { anchor: 'middle' })}"/>
 <g fill="${gold}">
-  <path d="${textPath(mono, fig, m + 6, m + 70, 22, { tracking: 0.15 })}"/>
-  <path d="${textPath(mono, `${slot}.jpg`, w - m - 6, m + 70, 22, { anchor: 'end', tracking: 0.1 })}"/>
-  <path fill-opacity=".75" d="${textPath(mono, 'PLACEHOLDER - REPLACE WITH PHOTOGRAPHY', m + 6, h - m - 34, 19, { tracking: 0.15 })}"/>
-  <path fill-opacity=".75" d="${textPath(mono, `${w} x ${h}`, w - m - 6, h - m - 34, 19, { anchor: 'end', tracking: 0.1 })}"/>
+  <path d="${textPath(sans, fig, m + 6, m + 70, 22, { tracking: 0.15 })}"/>
+  <path d="${textPath(sans, `${slot}.jpg`, w - m - 6, m + 70, 22, { anchor: 'end', tracking: 0.1 })}"/>
+  <path fill-opacity=".75" d="${textPath(sans, 'PLACEHOLDER - REPLACE WITH PHOTOGRAPHY', m + 6, h - m - 34, 19, { tracking: 0.15 })}"/>
+  <path fill-opacity=".75" d="${textPath(sans, `${w} x ${h}`, w - m - 6, h - m - 34, 19, { anchor: 'end', tracking: 0.1 })}"/>
 </g>
 </svg>`
 }

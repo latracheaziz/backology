@@ -1,11 +1,11 @@
 /* global window */
 /**
- * Renders the procedural product specimens (src/dev/specimens) into assets-src/images/<slot>.jpg, so the
- * collection and ingredient slots show the actual products until real photography arrives.
+ * Renders the procedural ingredient specimens (src/dev/specimens) into assets-src/images/<slot>.jpg, until
+ * real photography arrives. The collection slots are real product photos and are not rendered.
  *
  *   npm run specimens                 renders every slot that is missing or still a previous specimen render
  *   npm run specimens -- --force      re-renders every slot, replacing whatever is there
- *   npm run specimens -- collection-04 ingredients-02   only these slots
+ *   npm run specimens -- ingredients-02   only these slots
  *   then: npm run images              (builds the AVIF/WebP/JPG variants the site uses)
  *
  * A real photo dropped into assets-src/images is never overwritten without --force: the script only replaces
@@ -25,14 +25,6 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 
 /** slot → [specimen id, backdrop tint, square] */
 const SLOTS = {
-  'collection-01': ['croissant', '#D9A85B', false],
-  'collection-02': ['painChocolat', '#7A4430', false],
-  'collection-03': ['amande', '#C9A46A', false],
-  'collection-04': ['simit', '#A8692F', false],
-  'collection-05': ['borek', '#7F8F5A', false],
-  'collection-06': ['baklava', '#9DAA7E', false],
-  'collection-07': ['kunefe', '#C0602E', false],
-  'collection-08': ['entremet', '#C77B43', false],
   'ingredients-01': ['flour', '#E8D9C0', true],
   'ingredients-02': ['vanilla', '#8C6A3A', true],
   'ingredients-03': ['cocoa', '#6B3A26', true],

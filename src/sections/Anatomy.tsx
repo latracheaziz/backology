@@ -7,8 +7,10 @@ import { layers } from '@/content/data'
 import { anatomyState } from '@/three/choreo'
 import { revealText } from '@/lib/animations'
 
+const N = layers.length
+
 /**
- * Pinned anatomy: the stage canvas (behind) explodes the entremet; this layer draws the projected
+ * Pinned anatomy: the stage canvas (behind) opens the croissant sheet by sheet; this layer draws the projected
  * leader lines, lab labels, the per-layer side text and the gap ruler.
  */
 export function Anatomy() {
@@ -31,13 +33,13 @@ export function Anatomy() {
       const panel = q('[data-panel]')[0] as HTMLElement
       let last = -2
       let sig = ''
-      const ys = [0, 0, 0, 0, 0, 0]
+      const ys = new Array<number>(N).fill(0)
       const update = () => {
         const w = window.innerWidth
         const h = window.innerHeight
         // skip the DOM writes when nothing moved since the last frame (most frames once the scroll settles)
         let next = `${w},${h},${stage.gapMm},${stage.anatomy.toFixed(4)}`
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < N; i++) {
           const a = stage.anchors[i]
           next += `|${a.x.toFixed(1)},${a.y.toFixed(1)},${a.vis.toFixed(3)}`
         }
@@ -49,20 +51,20 @@ export function Anatomy() {
         let colX = rtl ? w * 0.34 : w * 0.66
         if (mobile) {
           let edge = rtl ? Infinity : 0
-          for (let i = 0; i < 6; i++)
+          for (let i = 0; i < N; i++)
             edge = rtl ? Math.min(edge, stage.anchors[i].x) : Math.max(edge, stage.anchors[i].x)
           colX = rtl ? Math.max(64, edge - 30) : Math.min(w - 64, edge + 30)
         }
         const spacing = mobile ? 30 : 60
         let prev = -Infinity
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < N; i++) {
           ys[i] = Math.max(stage.anchors[i].y, prev + spacing)
           prev = ys[i]
         }
         const maxY = h - (mobile ? 250 : 70)
-        const over = ys[5] - maxY
-        if (over > 0) for (let i = 0; i < 6; i++) ys[i] -= over
-        for (let i = 0; i < 6; i++) {
+        const over = ys[N - 1] - maxY
+        if (over > 0) for (let i = 0; i < N; i++) ys[i] -= over
+        for (let i = 0; i < N; i++) {
           const a = stage.anchors[i]
           const vis = a.vis
           const lx = colX
@@ -164,7 +166,9 @@ export function Anatomy() {
                 FIG. {String(i + 1).padStart(2, '0')}
                 <span className="hidden md:inline"> — {t(`anatomy.layers.${l.id}.label`)}</span>
               </p>
-              <p className="lab lab-sm mt-0.5 hidden text-muted md:block">{l.spec}</p>
+              <p dir="ltr" className="lab lab-sm mt-0.5 hidden text-muted md:block rtl:text-right">
+                {l.spec}
+              </p>
             </li>
           ))}
         </ol>
@@ -182,7 +186,7 @@ export function Anatomy() {
             {current ? (
               <>
                 <p className="lab text-champagne">
-                  {t('anatomy.layer')} {String(active + 1).padStart(2, '0')} / 06
+                  {t('anatomy.layer')} {String(active + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}
                 </p>
                 <h3 className="serif mt-3 text-[clamp(28px,2.6vw,44px)] leading-[1.05] text-ivory">
                   {t(`anatomy.layers.${current.id}.name`)}

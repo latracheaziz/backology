@@ -1,16 +1,14 @@
 import { LazyCanvas } from './LazyCanvas'
-import StageScene from './scenes/StageScene'
+import PortalScene from './scenes/PortalScene'
 import { loader } from '@/lib/loader'
 
-/** The shared hero + anatomy canvas (lazy chunk). */
+/** The home entrance canvas (lazy chunk): the world the hero flies through. */
 export default function StageCanvas({
   quality,
-  rtl,
   reduced,
   label,
 }: {
   quality: 'high' | 'low'
-  rtl: boolean
   reduced: boolean
   label: string
 }) {
@@ -21,11 +19,12 @@ export default function StageCanvas({
       mode={reduced ? 'demand' : 'always'}
       maxDpr={quality === 'high' ? 1.75 : 1.5}
       offscreen={quality === 'high'}
-      camera={{ fov: 30, near: 0.1, far: 60, position: [0, 2, 6] }}
+      shadows={quality === 'high'}
+      camera={{ fov: 35, near: 0.1, far: 60, position: [0, 0.95, 10] }}
       label={label}
       onCreated={() => loader.progress('stage', 0.5)}
     >
-      <StageScene quality={quality} rtl={rtl} reduced={reduced} />
+      <PortalScene quality={quality} reduced={reduced} />
     </LazyCanvas>
   )
 }

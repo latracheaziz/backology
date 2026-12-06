@@ -6,13 +6,16 @@ import { mulberry32 } from './math'
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
 
-export type TextureKey = 'grain' | 'crumb' | 'strands-color' | 'strands-bump'
+export type TextureKey =
+  'grain' | 'crumb' | 'strands-color' | 'strands-bump' | 'honeycomb-color' | 'honeycomb-bump'
 
 export const TEXTURE_SIZE: Record<TextureKey, number> = {
   grain: 256,
   crumb: 512,
   'strands-color': 512,
   'strands-bump': 512,
+  'honeycomb-color': 1024,
+  'honeycomb-bump': 1024,
 }
 
 /**
@@ -108,6 +111,173 @@ function strands(ctx: Ctx, s: number, color: boolean) {
   }
 }
 
+/**
+ * The cut face of a croissant ("alvéolage"), seen when it is sliced open: a creamy crumb crossed by faint
+ * lamination lines, with open cells stretched along the layers, deep and golden inside, and the crust at both
+ * edges. x runs along the croissant (tiles horizontally), y across the cut, from one crust to the other.
+ */
+function honeycomb(ctx: Ctx, s: number, color: boolean) {
+  const fbm = periodicFbm(21)
+  const r = mulberry32(17)
+  const C = color
+    ? {
+        crumb: '#f3e0b4',
+        blotch: 'rgba(236,200,138,0.35)',
+        line: 'rgba(186,124,58,0.3)',
+        rim: 'rgba(226,178,112,0.95)',
+        mid: 'rgba(190,128,62,0.95)',
+        core: 'rgba(122,70,28,0.95)',
+        lip: 'rgba(255,249,230,0.75)',
+        pore: 'rgba(168,108,50,0.5)',
+        crust: '#8a451a',
+        crustLight: '#c27631',
+      }
+    : {
+        crumb: '#d4d4d4',
+        blotch: 'rgba(190,190,190,0.3)',
+        line: 'rgba(60,60,60,0.35)',
+        rim: 'rgba(120,120,120,1)',
+        mid: 'rgba(60,60,60,1)',
+        core: 'rgba(8,8,8,1)',
+        lip: 'rgba(255,255,255,0.8)',
+        pore: 'rgba(40,40,40,0.7)',
+        crust: '#8a8a8a',
+        crustLight: '#a8a8a8',
+      }
+  const wrap = (x: number) => ((x % s) + s) % s
+  const OFFSETS = [-s, 0, s]
+  ctx.fillStyle = C.crumb
+  ctx.fillRect(0, 0, s, s)
+
+  // soft variation in the crumb
+  for (let i = 0; i < 140; i++) {
+    const x = r() * s
+    const y = r() * s
+    const rad = (0.03 + r() * 0.08) * s
+    for (const ox of OFFSETS) {
+      const g = ctx.createRadialGradient(x + ox, y, 0, x + ox, y, rad)
+      g.addColorStop(0, C.blotch)
+      g.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.fillStyle = g
+      ctx.fillRect(x + ox - rad, y - rad, rad * 2, rad * 2)
+    }
+  }
+
+  const edge = 0.06 * s
+  const N = 9
+  const step = 6
+  // lamination lines: wavy, periodic along x so the texture tiles
+  const lines = Array.from({ length: N }, (_, k) => {
+    const base = edge + (k * (s - 2 * edge)) / (N - 1)
+    const freq = 1 + (k % 3)
+    const phase = r() * Math.PI * 2
+    const amp = (0.008 + r() * 0.014) * s
+    return (x: number) =>
+      base +
+      Math.sin((Math.PI * 2 * freq * x) / s + phase) * amp +
+      (fbm(wrap(x) / s, 0.05 + k * 0.11, 5, 3) - 0.47) * 0.05 * s
+  })
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = C.line
+  for (const y of lines.slice(1, -1)) {
+    ctx.lineWidth = s * (0.002 + r() * 0.002)
+    ctx.beginPath()
+    for (let x = 0; x <= s; x += step) ctx.lineTo(x, y(x))
+    ctx.stroke()
+  }
+
+  // an open cell: an irregular lens leaning with the layers, darker toward its depth, its lower wall lit
+  const cell = (cx: number, cy: number, len: number, h: number, ang: number, seed: number) => {
+    const wob = (a: number) => 0.74 + 0.5 * fbm(0.5 + Math.cos(a) * 0.1, wrap(seed * s) / s, 6, 2)
+    for (const ox of OFFSETS) {
+      if (cx + ox < -len || cx + ox > s + len) continue
+      ctx.save()
+      ctx.translate(cx + ox, cy)
+      ctx.rotate(ang)
+      ctx.beginPath()
+      for (let i = 0; i <= 28; i++) {
+        const a = (i / 28) * Math.PI * 2
+        const w = wob(a)
+        ctx.lineTo(Math.cos(a) * (len / 2) * w, Math.sin(a) * (h / 2) * w)
+      }
+      ctx.closePath()
+      ctx.scale(1, h / len)
+      const g = ctx.createRadialGradient(0, -len * 0.12, 0, 0, 0, len * 0.55)
+      g.addColorStop(0, C.core)
+      g.addColorStop(0.5, C.mid)
+      g.addColorStop(1, C.rim)
+      ctx.fillStyle = g
+      ctx.fill()
+      ctx.restore()
+      ctx.save()
+      ctx.translate(cx + ox, cy)
+      ctx.rotate(ang)
+      ctx.beginPath()
+      for (let i = 0; i <= 14; i++) {
+        const a = Math.PI * (0.15 + (0.7 * i) / 14)
+        const w = wob(a)
+        ctx.lineTo(Math.cos(a) * (len / 2) * w, Math.sin(a) * (h / 2) * w)
+      }
+      ctx.strokeStyle = C.lip
+      ctx.lineWidth = Math.max(1, h * 0.09)
+      ctx.stroke()
+      ctx.restore()
+    }
+  }
+
+  // the cells sit between the lamination lines, long and flat, more of them toward the middle of the cut
+  for (let k = 0; k < N - 1; k++) {
+    const middle = 1 - Math.abs((k + 0.5) / (N - 1) - 0.5) * 2
+    const n = 5 + Math.floor(r() * 4 + middle * 6)
+    for (let i = 0; i < n; i++) {
+      const x = r() * s
+      const a = lines[k](x)
+      const b = lines[k + 1](x)
+      const gap = b - a
+      const cy = a + gap * (0.3 + r() * 0.4)
+      const h = gap * (0.22 + Math.pow(r(), 1.5) * (0.35 + middle * 0.25))
+      const len = Math.min(0.2 * s, h * (2 + r() * 3.5))
+      const slope = (lines[k](x + 8) - lines[k](x - 8)) / 16
+      cell(x, cy, len, h, Math.atan(slope) + (r() - 0.5) * 0.15, r())
+    }
+  }
+  // small round pores everywhere in the crumb
+  ctx.fillStyle = C.pore
+  for (let i = 0; i < 1600; i++) {
+    const x = r() * s
+    const y = edge + r() * (s - 2 * edge)
+    const rad = (0.0015 + Math.pow(r(), 2) * 0.006) * s
+    ctx.beginPath()
+    ctx.ellipse(x, y, rad * (1.4 + r()), rad, (r() - 0.5) * 0.4, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  // crust at both edges, with a ragged inner border
+  for (const top of [true, false]) {
+    const g = ctx.createLinearGradient(0, top ? 0 : s, 0, top ? edge : s - edge)
+    g.addColorStop(0, C.crust)
+    g.addColorStop(1, C.crustLight)
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.moveTo(0, top ? 0 : s)
+    for (let x = 0; x <= s; x += step) {
+      const d = edge * (0.55 + 0.6 * fbm(x / s, top ? 0.9 : 0.1, 12, 2))
+      ctx.lineTo(x, top ? d : s - d)
+    }
+    ctx.lineTo(s, top ? 0 : s)
+    ctx.closePath()
+    ctx.fill()
+  }
+
+  // fine speckle: flour, tiny bubbles
+  for (let i = 0; i < 5000; i++) {
+    const light = r() > 0.5
+    ctx.fillStyle = light ? 'rgba(255,250,235,0.16)' : 'rgba(60,30,10,0.14)'
+    ctx.fillRect(r() * s, r() * s, 1 + r() * 2, 1 + r() * 1.5)
+  }
+}
+
 export function drawTexture(key: TextureKey, ctx: Ctx) {
   const s = TEXTURE_SIZE[key]
   switch (key) {
@@ -137,5 +307,9 @@ export function drawTexture(key: TextureKey, ctx: Ctx) {
       return strands(ctx, s, true)
     case 'strands-bump':
       return strands(ctx, s, false)
+    case 'honeycomb-color':
+      return honeycomb(ctx, s, true)
+    case 'honeycomb-bump':
+      return honeycomb(ctx, s, false)
   }
 }

@@ -37,8 +37,11 @@ site behaves*.
 | `--copper` | `#C77B43` | signature material (brand "warm copper") |
 | `--brick` `--pistache` `--caramel` `--framboise` | `#B0512F` `#9DAA7E` `#B8743A` `#8C2A3C` | flavor accents, one per section max |
 
-**Type** — Cormorant Garamond (display, 300/400/italic), Manrope (body), JetBrains Mono (lab labels),
-Amiri (Arabic display) + Noto Naskh Arabic (Arabic body). Arabic never gets letter-spacing or per-character splits.
+**Type** — modern luxury, chosen by the client after trying DM Serif Display and a Kristy-like condensed serif:
+Noto Serif Display (headlines Light, serif text Regular, with italics), Jost (body, labels, buttons),
+Markazi Text (Arabic headlines) + IBM Plex Sans Arabic (Arabic text). Latin words inside Arabic text keep Noto Serif
+Display and Jost. Arabic never gets letter-spacing or per-character splits. The logo wordmark is drawn from Cormorant
+Garamond as fixed SVG paths (`npm run brand`), so it does not follow the site font.
 
 **Layout** — a 12-column "specimen sheet" grid with asymmetric placement. Two brand-specific devices:
 1. **Arch masks**: photographs are cut in the shape of the bakery's arched windows and doorway.
@@ -81,6 +84,9 @@ inside tall sections (robust with Lenis, RTL and resize); every animation is scr
 
 ## 3. Scroll choreography
 
+> This table is the first build (entremet, glaze, macaron tower, order form). The home page is now built around
+> the croissant: see *Croissant atelier* at the end.
+
 | # | Section | Height | Choreography |
 |---|---|---|---|
 | 0 | Preloader | fixed | Gold circle draws, shield-B fades in, counter 000→100 from real progress (fonts, poster, stage shader compile). A knife line crosses the screen, halves part top/bottom. |
@@ -101,6 +107,8 @@ route transitions with the seal, hide-on-scroll glass navbar, gold scroll progre
 café ambience (Web Audio, off by default).
 
 ## 4. 3D assets (all procedural, zero external files)
+
+> The entremet and macaron were removed; the croissant was rebuilt. See *Croissant atelier* at the end.
 
 - **Entremet** — six stacked layers with a slice cut out to show the cross-section; lathe-built mirror glaze with
   drip fingers; gold-leaf flakes; macaron and pistachio crumbs on top; gold board.
@@ -269,3 +277,89 @@ the entry; Arabic loads on demand and is chosen automatically when the browser i
   its "Let's bake something memorable" call to action.
 - **Currency.** Saudi riyal (SAR), since the profile places the bakery in Saudi Arabia. Prices stay placeholders.
   Opening-hour labels include the Saudi week (Su-Th, Fr-Sa).
+
+### The collection is croissants
+
+The bakery's products are croissants only, so the eight rendered pieces (croissant, pain au chocolat, almond
+croissant, simit, börek, baklava, künefe, entremet) are replaced by six of its own photographs: butter croissant,
+pain au chocolat, almond croissant, mini croissants, pistachio croissant, chocolate croissant.
+
+- **Full HD from small photos.** The photos were about 450 px wide. Each is upscaled 4× with Real-ESRGAN x4plus,
+  cut out of its white background (rembg, u2net, then the plate and paper scraps removed along the edge), graded
+  warm and set on the site's plinth with its gold filet and a contact shadow, at 1536 × 1920. The same steps are
+  `scripts/product-photo.py`, so new products get the same treatment.
+- **Everywhere they show.** Home collection (WebGL arches and the CSS fallback), the Collection page's signature
+  list, the order form's "Creation" list, and the laboratory's bake lens (the butter croissant). The menu cards that
+  used the removed renders now show the copper-oven interior (The savory oven), the chocolate croissant (The sweet
+  finish) and the terrace at golden hour (Seasonal & celebration).
+- **Removed.** Their image slots, the specimen builders for simit, börek, baklava and künefe, and the two sample
+  reviews that named simit and künefe (rewritten around the croissants).
+
+### Croissant atelier: the 3D croissant and the composer
+
+The client's decisions: Saudi market, English and Arabic, prices in SAR; frontend only for now (no database);
+the WhatsApp number comes later; and the bakery's specialty is croissants and viennoiserie only, so the cake and
+macaron moments are replaced by croissant ones.
+
+**Home page, top to bottom.** Hero → Anatomy → Manifesto → Collection → Laboratory → Atelier → Counter →
+Promises → Compose → Visit.
+
+| Section | What it does |
+|---|---|
+| Hero | A butter croissant, built from code, turning in warm light under the title "The science of the croissant." Specimen data: 27 layers, 180 °C, 18 min. |
+| Anatomy | The same canvas. The croissant is cut horizontally and its top half lifts apart as three sheets (crust, lamination, butter) over the crumb and the dough; five lab labels with leader lines, mirrored in Arabic. Reduced motion or no WebGL: a drawn exploded croissant. |
+| Counter | Butter croissant, pain au chocolat and almond croissant on a turning stone plate. Scrolling turns the plate piece by piece (pinned 300vh); drag to orbit, click or the list to bring a piece forward; the card and the list share one column beside the plate. |
+| Promises | The brand's four promises as a marquee. The sample guest quotes are gone: no reviews until real ones exist. |
+| Compose | The one light chapter, in butter tones, inviting visitors to the composer: three steps and an arch where fillings drop into a sliced croissant on a loop. |
+| Visit | Contact details and the map. |
+
+**The croissant model** (`croissantShape.ts`, `Croissant.tsx`): a parametric solid with five rolls that narrow
+toward darker, curled tips, grooves that lean the way rolled dough does, an egg-washed crown darker than the
+sides, and nested shells for the anatomy. Cut faces carry a drawn crumb texture: creamy crumb, faint lamination
+lines, open cells stretched along the layers. The `sandwich` variant hinges the whole top half as a lid for the
+composer.
+
+**The composer** (`/composer`; `/order` redirects there): savoury or sweet, up to four fillings from fourteen
+(halal: smoked turkey, never ham), quantity, note, name, optional Saudi mobile number, and a pickup time inside
+opening hours at least 20 minutes ahead (Riyadh time). The 3D preview drops each filling in with a squash and
+pops removed ones out; the order closes the lid. Sending opens WhatsApp with the order written out and/or POSTs
+it to `VITE_ORDER_ENDPOINT`; the confirmation shows the order number, a recap and the pickup time. All rules and
+prices are in `site.ordering` and `site.composer`.
+
+**Not built: the /admin order board.** It needs a database and a login; the client chose frontend only. WhatsApp
+or the endpoint's inbox is the order list until a backend exists.
+
+**Removed.** The glaze pour, the macaron tower, the order call to action, the order form and page, the entremet
+and macaron models, the sample quotes. They can be recovered from git history (commit `ce5298f`).
+
+**Search and sharing.** Title, description, Open Graph and the `noscript` text describe the croissant atelier. The
+Bakery JSON-LD gains `hasMenu` (the collection page) and an `OrderAction` (pickup, through the composer); prices
+stay out of the markup until real ones are set. `VITE_SITE_URL` is now written into `index.html`, `robots.txt` and
+`sitemap.xml` at build time.
+
+**Speed.** The croissant geometry is built once per page and shared by every canvas, which halved blocking
+time on the home page in the mobile lab check (`npm run perf`, 4× slower CPU: about 5.2 s → 2.5 s; composer
+page 1.8 s → 0.8 s). What remains on the home page is mostly GSAP setting up its scroll animations: each
+ScrollTrigger measures the page as it is created, so the next step would be to create the triggers of
+below-the-fold sections only when they come near.
+
+### Photoreal pass: the scanned croissant
+
+The client asked for the 3D to look real ("100% real"), on the composer and then on the counter, with more
+pieces on the plate.
+
+**One real croissant.** A photogrammetry scan (Poly Haven, CC0, `public/models/croissant/`) replaces the
+procedural croissant in the composer and the counter; the anatomy hero keeps the procedural one, because its
+layers lift apart. Both scenes switch to the neutral tone curve, so the crust keeps its photographed colour.
+
+**The counter** now carries the whole collection (six pieces) on a glazed stoneware platter with a gold line,
+all built from the scan: the croissant, three minis, a pain au chocolat reshaped from it, almond and pistachio
+croissants slit at the front and filled (the cream shows in the opening, the back stays closed), and a
+chocolate-dipped croissant. Pieces rest still on the plate (only the plate turns), so their contact shadow is
+drawn once. On tall screens the plate shrinks and rises between the title and the card. The section is pinned
+over 460vh (six stops).
+
+**The composer's fillings** are modelled at true size and stack as a sandwich is made: spreads on the bread,
+slices and the rest above, drizzles on top, whatever order they are chosen in (a filling below rises to make
+room). Spreads are knife-laid layers that tuck under at the edge; turkey and salmon are loosely folded slices;
+tomato and strawberry slices have drawn interiors; cheese slices hang over the edge.
